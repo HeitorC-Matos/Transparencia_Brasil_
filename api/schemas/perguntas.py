@@ -27,17 +27,23 @@ class RegistroConsultado(BaseModel):
     uf: str = Field(min_length=2, max_length=2)
     estado: str = Field(min_length=2)
     ano: int = Field(ge=2021, le=2025)
-    funcao: Literal["Educação", "Saúde", "Segurança Pública"]
-    valor_reais: Decimal = Field(ge=0)
+    funcao: Literal["Educação", "Saúde", "Segurança Pública", "Subtotal das três funções"]
+    valor_reais: Decimal | None = Field(ge=0, default=None)
     fonte_url: str = Field(min_length=1)
     posicao: int | None = Field(default=None, ge=1)
     variacao_nominal_percentual: Decimal | None = None
     participacao_percentual: Decimal | None = Field(default=None, ge=0, le=100)
+    populacao: int | None = Field(default=None, gt=0)
+    valor_por_habitante: Decimal | None = Field(default=None, ge=0)
+    fonte_populacao_url: str | None = None
+    tipo_serie_populacao: str | None = None
+    pontuacao_clp: Decimal | None = Field(default=None, ge=0, le=100)
+    edicao_clp: int | None = Field(default=None, ge=2021, le=2025)
 
 
 class RespostaPergunta(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    tipo: Literal["ranking", "consulta", "comparacao", "evolucao", "participacao", "ods16"]
+    tipo: Literal["ranking", "ranking_clp", "consulta", "comparacao", "evolucao", "participacao", "ods16"]
     pergunta_interpretada: str = Field(min_length=1)
     resposta_calculada: str = Field(min_length=1)
     dados: list[RegistroConsultado]

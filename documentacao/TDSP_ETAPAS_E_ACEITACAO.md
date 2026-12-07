@@ -6,7 +6,7 @@ O projeto foi organizado pelas cinco fases do TDSP:
 2. **Aquisição e compreensão dos dados:** coleta oficial no Siconfi, textos com Beautiful Soup/Selenium e manutenção de metadados de origem.
 3. **Modelagem:** cálculos estatísticos em Python e explicações e resumos com Qwen, usando engenharia de prompts.
 4. **Implantação:** interface Streamlit, API FastAPI, páginas organizadas e pacotes de distribuição do código.
-5. **Aceitação:** testes de regras fiscais, APIs, páginas e organização. A versão atual teve **291 testes automatizados aprovados e dez avisos**, mas ainda não houve teste formal de usabilidade com cidadãos.
+5. **Aceitação:** testes de regras fiscais, APIs, páginas e organização. A versão atual (06/12/2026) teve **310 testes automatizados aprovados, dez avisos e nenhuma falha**, mas ainda não houve teste formal de usabilidade com cidadãos.
 
 ## Evidências
 
@@ -18,6 +18,6 @@ O projeto foi organizado pelas cinco fases do TDSP:
 
 ## Validação e controles remanescentes
 
-O autor informou ter **executado a aplicação completa no computador local sem identificar problemas**, incluindo a navegação, a interface e as funcionalidades com Qwen. Essa validação manual complementa, mas não substitui, os **291 testes automatizados** documentados no projeto.
+O autor informou ter **executado a aplicação completa no computador local sem identificar problemas**, incluindo a navegação, a interface e as funcionalidades com Qwen. Essa validação manual complementa, mas não substitui, os **310 testes automatizados** documentados na versão atual do projeto.
 
 Como verificação técnica complementar, permanece recomendada a **conferência amostral dos valores extraídos com os demonstrativos originais do Siconfi**. A estrutura da base foi validada, mas a aplicação não realiza auditoria independente dos dados declarados.

@@ -87,7 +87,7 @@ def exibir_ods16():
         st.table([
             {"Indicador": "Cobertura dos dados", "Meta": "27 UFs, 2021–2025, três funções", "Situação": "405 registros conferidos"},
             {"Indicador": "Rastreabilidade", "Meta": "100% com URL, data e hash", "Situação": "405 de 405 registros"},
-            {"Indicador": "Testes automatizados", "Meta": "Todos aprovados", "Situação": "291 de 291 na versão de referência"},
+            {"Indicador": "Testes automatizados", "Meta": "Todos aprovados", "Situação": "310 de 310 na versão de 06/12/2026"},
             {"Indicador": "Acesso à informação", "Meta": "4 de 5 pessoas localizarem dado e fonte", "Situação": "Ainda não avaliado"},
             {"Indicador": "Apoio ao controle social", "Meta": "4 de 5 pessoas formularem uma pergunta", "Situação": "Ainda não avaliado"},
         ])

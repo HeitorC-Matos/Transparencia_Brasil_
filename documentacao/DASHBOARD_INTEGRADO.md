@@ -1,5 +1,7 @@
 # Dashboard final integrado — Transparência Brasil
 
+**Situação da versão mais recente (06/12/2026):** 310 testes automatizados aprovados, 10 avisos e 0 falhas. Os 273 testes citados abaixo referem-se à etapa anterior de integração do dashboard, e não ao pacote atual.
+
 ## Objetivo
 
 O dashboard da página **Gastos públicos** integra coleta, tratamento, exploração estatística e a geração sob demanda de explicações por LLM. Foi concebido para demonstrar o ciclo completo de Ciência de Dados, com enfoque em **governança pública e transparência** (ODS 16). Não realiza inferências de eficiência, sustentabilidade ambiental ou qualidade dos serviços.

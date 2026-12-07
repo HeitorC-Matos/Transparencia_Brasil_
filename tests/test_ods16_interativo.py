@@ -44,6 +44,8 @@ def test_contexto_factual_contem_metas_e_fonte_real():
     assert "README.md" in resultado["fontes"][1]
     assert "16.6" in texto and "16.10" in texto
     assert "não mede" in resultado["resposta_calculada"]
+    assert "pedido de acesso à informação" in texto
+    assert "Siconfi" in resultado["resposta_calculada"]
     assert "2026-10-19" in resultado["criterio"]
 
 
@@ -110,6 +112,14 @@ def test_categoria_visual_disponivel_e_usa_mesma_rota():
     assert 'with aba_perguntas:' in codigo
     assert codigo.count("perguntar_dados_ia(") >= 2
     assert (ROOT / "data/ods16/contexto_projeto.json").exists()
+    # A página educativa é independente do Qwen e mantém acesso ao assistente.
+    pagina_ods = (ROOT / "pages/9_ODS16_Transparencia_Publica.py").read_text(encoding="utf-8")
+    assert 'st.title("🌍 ODS 16 e transparência pública")' in pagina_ods
+    assert "Meta 16.6" in pagina_ods and "Meta 16.10" in pagina_ods
+    assert '"Sou cidadão", "Sou jornalista"' in pagina_ods
+    assert 'st.page_link("pages/4_Estatisticas.py"' in pagina_ods
+    assert 'st.page_link("pages/7_Assistente_IA.py"' in pagina_ods
+    assert "não mede" in pagina_ods
 
 
 def test_nao_publica_documento_separado_de_evidencia():

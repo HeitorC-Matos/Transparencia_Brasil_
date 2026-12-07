@@ -1,5 +1,7 @@
 # Arquivos e exportações — atendimento ao item 2.4
 
+**Atualização posterior (06/12/2026):** a versão completa passou em 310 testes automatizados, 10 avisos e 0 falhas. A contagem de 291 neste documento pertence à entrega anterior de Arquivos e exportações.
+
 A página **Arquivos e exportações**, no menu principal, após **Dados oficiais**, reúne três áreas: **Exportar dados**, **Importar CSV** e **API FastAPI**. A integração foi feita sem modificar o tratamento fiscal, as rotas HTTP, o cache ou o estado de sessão do Streamlit.
 
 ## 1. Exportar dados do projeto

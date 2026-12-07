@@ -1,5 +1,7 @@
 # Integração local de IA — evidências e limites
 
+**Bateria atual do projeto (06/12/2026):** 310 testes automatizados aprovados, 10 avisos e nenhuma falha. Os totais históricos abaixo referem-se a versões anteriores; esses testes simulam o Qwen e não substituem execução real na GPU.
+
 O backend executa o modelo **Qwen3-4B-Instruct-2507** a partir de arquivos armazenados no computador. A integração utiliza FastAPI, Transformers, PyTorch e quantização NF4 via bitsandbytes. Não depende de uma API externa para gerar texto.
 
 ## Verificações do código

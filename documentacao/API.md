@@ -1,5 +1,7 @@
 # FastAPI — Guia de integração real com Streamlit
 
+**Situação da versão atual (06/12/2026):** 310 testes automatizados aprovados, 10 avisos e 0 falhas. As contagens de 273 e 291 abaixo são registros de etapas anteriores. A rota de perguntas agora inclui posição de UF, per capita e CLP.
+
 ## Iniciar em dois terminais
 
 Terminal 1: `uvicorn api.main:app --reload` (padrão `http://127.0.0.1:8000`).

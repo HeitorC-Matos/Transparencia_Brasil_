@@ -1,5 +1,7 @@
 # Execução local do Qwen com FastAPI
 
+**Atualização dos testes (06/12/2026):** 310 testes automatizados aprovados, 10 avisos e 0 falhas. A referência a 291 testes de 05/12/2026, mantida abaixo, é histórica. A bateria não executa inferência real do Qwen.
+
 ## 1. Objetivo e arquitetura
 
 O projeto passa a disponibilizar `POST /processar_texto` para resumir e explicar textos. O caminho de processamento é **Streamlit → cliente HTTP → FastAPI → Transformers/PyTorch → Qwen3-4B-Instruct-2507 armazenado no disco → resposta JSON**. A chamada HTTP ocorre exclusivamente entre programas no próprio computador (`127.0.0.1`). Nenhum serviço externo de geração de texto é utilizado.

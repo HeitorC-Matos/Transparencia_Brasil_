@@ -1,5 +1,7 @@
 # Perguntas em linguagem natural sobre dados fiscais oficiais
 
+**Referência atual:** 310 testes automatizados aprovados em 06/12/2026, 10 avisos e nenhuma falha. A contagem de 221 abaixo é histórica (primeira integração do serviço de perguntas fiscais).
+
 ## Objetivo e separação de responsabilidades
 
 A aba **Perguntar aos dados**, no Assistente IA, permite consultar os registros de despesas liquidadas declarados ao Siconfi para 27 UFs e exercícios de 2021 a 2025. A funcionalidade é **complementar** à Tarefa 2 (sumarização de documentos) e não substitui os recursos existentes.
@@ -60,3 +62,25 @@ Para testar, execute `python -m pytest -q` e, com FastAPI/Streamlit em execuçã
 ## Perguntas institucionais sobre ODS 16 e Governança
 
 A rota `/ia/perguntar_dados` também reconhece perguntas sobre o Transparência Brasil, ODS 16 (metas 16.6 e 16.10) e Governança ESG. Essas perguntas usam documentação do projeto e o texto da ONU coletado pela aplicação, em vez de cálculos fiscais. A resposta tem `tipo="ods16"`, lista vazia de registros fiscais, fontes documentais e, quando solicitado, explicação complementar do Qwen. A interface oferece ainda uma categoria própria **ODS 16 e Governança**, conforme [`ODS16_E_GOVERNANCA_INTERATIVA.md`](ODS16_E_GOVERNANCA_INTERATIVA.md).
+
+
+## Atualização: posições fiscais, per capita e CLP (06/12/2026)
+
+A página **Assistente IA → Perguntar aos dados** usa a mesma rota `POST /ia/perguntar_dados` e agora consulta, além das operações fiscais anteriores:
+
+1. **Posição nominal de uma UF:** ordena as 27 UFs pelo valor da despesa liquidada da função e do exercício; só depois localiza a posição da UF solicitada.
+2. **Despesa por habitante:** lê `data/ibge/populacao_ufs_2021_2025.csv` (série IBGE validada) e divide cada despesa liquidada pelo número de habitantes da mesma UF e exercício. Se forem solicitadas **as três funções**, calcula o subtotal dessas três, e não o orçamento geral. Se a pergunta por habitante não indicar nenhuma função, usa o mesmo subtotal, informando explicitamente essa escolha.
+3. **Posição no ranking per capita:** ordena os 27 quocientes acima. Permite consultar uma UF ou até as 27 posições; perguntas por “cinco estados” limitam a apresentação, mas não a base do ranking.
+4. **Posição CLP:** lê `data/clp/rankings_pilares_2021_2025.csv`, preservando a posição e a pontuação publicadas na edição solicitada. Apenas Educação e Segurança Pública. Não é ranking fiscal e não existe ranking CLP de Saúde nesta base.
+
+Exemplos:
+
+- `Em qual posição Goiás ficou no ranking de Educação em 2025?`
+- `Quanto Goiás gastou por habitante com Saúde em 2025?`
+- `Qual a posição de Goiás no ranking por habitante de Educação em 2025?`
+- `Quais os cinco estados com maiores gastos por habitante em Segurança Pública em 2024?`
+- `Qual a posição de Goiás no ranking CLP de Educação em 2025?`
+
+As respostas trazem valores e fontes Siconfi, IBGE ou CLP conforme a pergunta; nenhum cálculo é delegado ao Qwen. As respostas são produzidas por Python mesmo que o modelo esteja indisponível. Se houver falta de dados fiscais, IBGE ou CLP, o serviço informa a falha, sem preencher lacunas com estimativas silenciosas. Exercícios: 2021–2025. Os resultados per capita são **nominais**; não representam gasto por aluno, avaliação da eficácia do serviço ou valores corrigidos pela inflação.
+
+**Verificação:** 310 testes automatizados aprovados em 06/12/2026, com dez avisos e nenhuma falha. A inferência efetiva do Qwen não é executada nos testes automatizados.

@@ -16,7 +16,7 @@ Para verificar se a aplicação está cumprindo os objetivos definidos, foram es
 |---|---|---|---|
 | Permitir comparações nacionais | Cobrir **27 UFs, cinco exercícios (2021–2025) e três funções**, totalizando **405 combinações** | Conferir UFs, anos e funções no CSV do Siconfi | **Alcançada:** 405/405 registros, sem combinações repetidas |
 | Facilitar a conferência de fontes (ODS 16.10) | **100% dos registros fiscais** com URL, data de coleta e hash | Conferir os três campos nos registros do CSV oficial | **Alcançada:** 405/405 registros com esses campos preenchidos |
-| Oferecer consultas confiáveis | **100% dos testes automatizados aprovados** na versão avaliada | Executar `python -m pytest -q` e registrar o resultado | **Alcançada na execução de referência:** 291/291 testes aprovados |
+| Oferecer consultas confiáveis | **100% dos testes automatizados aprovados** na versão avaliada | Executar `python -m pytest -q` e registrar o resultado | **Alcançada na versão atual (06/12/2026):** 310/310 testes aprovados |
 | Tornar a informação mais acessível (ODS 16.10) | Pelo menos **4 de 5 participantes (80%)** devem localizar uma despesa e sua fonte, sem ajuda | Aplicar a mesma tarefa a cinco pessoas, registrando se concluíram em até cinco minutos | **A avaliar:** teste com usuários ainda não realizado |
 | Apoiar o controle social (ODS 16.6) | Pelo menos **4 de 5 participantes (80%)** devem comparar dados e formular uma pergunta objetiva para o órgão público | Pedir aos participantes que comparem duas UFs e redijam uma pergunta baseada na fonte consultada | **A avaliar:** teste com usuários ainda não realizado |
 
@@ -40,7 +40,7 @@ Os dois últimos indicadores medem se o painel **ajuda a utilizar** informaçõe
 | API FastAPI | Implementada, com rotas, validações e tratamento de erros. |
 | IA local | Qwen3-4B-Instruct-2507 para sumarização documental, explicações e perguntas fiscais. |
 | Engenharia de prompts | Três versões testadas; experimento real em JSON disponível. |
-| Testes | 291 testes automatizados aprovados na versão consolidada; 10 avisos. |
+| Testes | 310 testes automatizados aprovados na versão atual; 10 avisos e 0 falhas. |
 
 A página **App** apresenta o projeto e a página **ODS 16 e transparência** explica sua relação com o controle social. **Gastos públicos** reúne gráficos e indicadores; **Dados oficiais** permite conferir registros; **Arquivos e exportações** reúne download, importação de CSV e demonstração da FastAPI; **Conteúdo da Web** apresenta textos institucionais; e **Assistente IA** recebe perguntas e pedidos de resumo.
 
@@ -55,7 +55,7 @@ A página **App** apresenta o projeto e a página **ODS 16 e transparência** ex
 
 Os valores fiscais são declarações ao Siconfi; o sistema não realiza auditoria independente dos demonstrativos. A amostra inicial de nove registros é **ilustrativa** e permanece separada da base oficial. Nos cálculos, dados ausentes não devem ser transformados em zero. As respostas do Qwen podem ter erros; os valores e fontes devem ser conferidos na aplicação.
 
-A aceitação técnica foi verificada com **291 testes automatizados** e o autor informou ter executado a aplicação completa em seu computador sem encontrar problemas. Isso não substitui a conferência amostral dos valores diretamente nos demonstrativos. Como evoluções possíveis, ficam a ampliação do escopo de funções, validações adicionais da série IBGE e novas avaliações dos prompts.
+A aceitação técnica foi verificada com **310 testes automatizados** e o autor informou ter executado a aplicação completa em seu computador sem encontrar problemas. Isso não substitui a conferência amostral dos valores diretamente nos demonstrativos. Como evoluções possíveis, ficam a ampliação do escopo de funções, validações adicionais da série IBGE e novas avaliações dos prompts.
 
 ## 7. Entregas e evidências
 

@@ -139,7 +139,7 @@ A escolha do Qwen local também permitiu explorar a utilização de LLMs sem dep
 
 ## 6.1 Testes automatizados
 
-A versão final do código foi submetida a uma bateria de testes automatizados em Python. O resultado foi de 273 testes aprovados, nenhuma falha e dez avisos de depreciação. As verificações abrangem coleta e organização de dados, cálculos estatísticos, contratos da FastAPI, validações, mensagens de erro, integração entre páginas e regras de funcionamento das funcionalidades de IA.
+A versão final do código foi submetida a uma bateria de testes automatizados em Python. O resultado atualizado em 06/12/2026 foi de 310 testes aprovados, nenhuma falha e dez avisos de depreciação. As verificações abrangem coleta e organização de dados, cálculos estatísticos, contratos da FastAPI, validações, mensagens de erro, integração entre páginas e regras de funcionamento das funcionalidades de IA.
 
 Os testes automatizados utilizam respostas simuladas em alguns cenários que envolvem o Qwen, porque carregar o modelo em cada teste seria desnecessário e aumentaria o consumo de recursos. Por isso, esses testes comprovam o funcionamento das regras e integrações previstas, mas não substituem a utilização efetiva da aplicação no computador.
 
@@ -155,7 +155,7 @@ Também houve execução real do Qwen, incluindo um experimento com três versõ
 
 | Verificação | Evidência registrada |
 | --- | --- |
-| Testes automatizados | 259 aprovados; nenhuma falha; oito avisos de depreciação. |
+| Testes automatizados | 310 aprovados (06/12/2026); nenhuma falha; dez avisos de depreciação. |
 | Uso da aplicação | Teste manual da aplicação completa informado pelo autor, sem problemas observados. |
 | Modelo de IA | Execução real do Qwen em máquina local e resultado registrado do experimento de prompts. |
 | Limite da validação | Ainda não houve pesquisa formal de usabilidade nem auditoria independente dos dados fiscais. |
@@ -189,4 +189,4 @@ A aplicação possui uma página **ODS 16 e transparência**, posicionada logo d
 
 # REGISTRO DE EVIDÊNCIAS VISUAIS — ETAPA PENDENTE
 
-**As imagens não foram incluídas nesta atualização, conforme a ordem escolhida para a revisão.** Na última etapa, capturar diretamente no ambiente local: (1) a página Gastos públicos, com filtros e gráficos titulados e seus eixos em R$ nominais; (2) a resposta real do Qwen, com identificação do recorte, fontes e aviso de IA. Registrar o exercício, as UFs e a função usados, além da data da captura. A fotografia de uma execução real é evidência distinta dos testes automatizados. Não substituir esses registros por imagens ilustrativas.
+**Evidências visuais:** três capturas reais do Streamlit, incluindo o painel de despesas/rankings, a tabela de gastos por habitante e uma geração real do Qwen local, estão incorporadas ao README em `documentacao/evidencias/`. A captura do Qwen demonstra geração real de texto, mas não especificamente uma pergunta fiscal sobre a tabela populacional. A fotografia de uma execução real é evidência distinta dos testes automatizados. Não substituir esses registros por imagens ilustrativas.

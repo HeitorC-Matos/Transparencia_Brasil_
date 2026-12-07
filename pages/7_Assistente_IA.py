@@ -89,10 +89,18 @@ def exibir_consulta(chave: str) -> None:
                 "Estado": registro["estado"],
                 "Ano": registro["ano"],
                 "Função": registro["funcao"],
-                "Despesa liquidada": "R$ " + f"{Decimal(str(registro['valor_reais'])):,.2f}".replace(",", "#").replace(".", ",").replace("#", "."),
+                "Despesa liquidada": ("R$ " + f"{Decimal(str(registro['valor_reais'])):,.2f}".replace(",", "#").replace(".", ",").replace("#", ".")
+                                      if registro.get("valor_reais") is not None else "—"),
             }
             if registro.get("posicao") is not None:
                 linha = {"Posição": registro["posicao"], **linha}
+            if registro.get("populacao") is not None:
+                linha["População (IBGE)"] = f"{int(registro['populacao']):,}".replace(",", ".")
+            if registro.get("valor_por_habitante") is not None:
+                linha["R$ por habitante"] = ("R$ " + f"{Decimal(str(registro['valor_por_habitante'])):,.2f}"
+                                           .replace(",", "#").replace(".", ",").replace("#", "."))
+            if registro.get("pontuacao_clp") is not None:
+                linha["Pontuação CLP (0–100)"] = str(registro["pontuacao_clp"]).replace(".", ",")
             if registro.get("variacao_nominal_percentual") is not None:
                 linha["Variação nominal"] = f"{Decimal(str(registro['variacao_nominal_percentual'])):.2f}%".replace(".", ",")
             if registro.get("participacao_percentual") is not None:
@@ -131,10 +139,10 @@ with aba_perguntas:
     )
     st.caption(
         "Exemplos: Qual UF mais gastou com Educação em 2025? | "
-        "Quanto Goiás gastou com Saúde em 2024? | "
-        "Compare SP e BA na Segurança Pública em 2025. | "
-        "Como evoluiu a Educação no DF de 2021 a 2025? | "
-        "Qual a participação da Saúde nas três funções em Minas Gerais em 2025? | "
+        "Em qual posição Goiás ficou no ranking de Educação em 2025? | "
+        "Quanto Goiás gastou por habitante com Saúde em 2025? | "
+        "Quais os cinco estados com maiores despesas por habitante em Educação em 2025? | "
+        "Qual a posição de Goiás no ranking CLP de Educação em 2025? | "
         "Como o Transparência Brasil contribui para o ODS 16?"
     )
     with st.form("consulta_linguagem_natural"):

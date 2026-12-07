@@ -2,7 +2,7 @@
 
 ## Resultado consolidado
 
-A bateria automatizada executada sobre esta versão do código apresentou **291 testes aprovados, nenhuma falha e dez avisos de depreciação**. Comando:
+A bateria automatizada executada sobre a versão atual do código (06/12/2026) apresentou **310 testes aprovados, nenhuma falha e dez avisos de depreciação**. Os 291 aprovados registrados na seção histórica de Arquivos e exportações correspondem à etapa anterior. Comando:
 
 ```powershell
 python -m pytest -q
@@ -114,3 +114,8 @@ A página antes denominada **API FastAPI** foi reunida com importação e export
 O módulo `utils/arquivos_exportacoes.py` estabelece 5 MB e até 50 mil linhas/80 colunas para CSV UTF-8, verifica formatos inválidos, trata importação temporária e prepara downloads UTF-8 com neutralização de entradas iniciadas como fórmulas em planilhas. A API mantém sua documentação OpenAPI em `/docs` e os mesmos contratos/rotas. **O item 2.3 (cache e estado de sessão) não foi alterado**.
 
 **Testes:** `python -m pytest -q` executado em 05/12/2026: **291 aprovados, dez avisos e nenhuma falha**, incluindo **18 testes novos** em `tests/test_arquivos_exportacoes.py`. Os testes verificam importação, limites, codificação, conteúdo de exportações, preservação de posições do CLP e navegação. O painel Streamlit não foi aberto visualmente neste ambiente; a validação em navegador local continua recomendada. Não houve carregamento dos pesos do Qwen nem inferência real nesta execução.
+
+
+## Complemento — consultas fiscais e rankings por habitante (06/12/2026)
+
+Após a integração das perguntas fiscais às tabelas existentes Siconfi, IBGE e CLP, a bateria `python -m pytest -q` foi executada localmente: **310 testes aprovados, 10 avisos, nenhuma falha**. Foram acrescentados 19 testes em `tests/test_perguntas_rankings_habitante.py` para posição fiscal de uma UF, cálculo de per capita com população do exercício, ordenação nacional (27 UFs), seleção dos cinco primeiros, subtotal de três funções, posição publicada pelo CLP, falta de base IBGE e ausência de registro Siconfi. A geração do Qwen foi desativada/simulada nos testes HTTP; a execução real na GPU não foi retestada nesta atualização.

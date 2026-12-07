@@ -99,12 +99,22 @@ A aplicação utiliza um **LLM local** para transformar conteúdos coletados e i
 |---|---|
 | **Documentos coletados** | Escolha de um documento obtido por scraping; resumo executivo, tópicos ou explicação simplificada, com fonte identificada. |
 | **Síntese fiscal** | Filtros de UFs, ano e funções; Python calcula os indicadores e o Qwen produz uma síntese textual. |
-| **Perguntar aos dados** | Perguntas sobre despesas oficiais **e sobre o projeto, ODS 16 e Governança ESG**. Identifica o assunto automaticamente e usa a fonte correspondente. |
+| **Perguntar aos dados** | Perguntas sobre despesas oficiais, posições nos rankings fiscais nominais e per capita (IBGE), posições publicadas pelo CLP (Educação/Segurança Pública), e sobre ODS 16/Governança ESG; consulta as fontes locais conforme o assunto. |
 | **ODS 16 e Governança** | **Categoria dedicada**: perguntas prontas ou personalizadas sobre a relação do Transparência Brasil com as metas **16.6 e 16.10**, transparência e acesso à informação; explicações do Qwen com fontes verificáveis. |
 | **Insights em Gastos públicos** | Explicação contextualizada dos gráficos e valores que já estão sendo visualizados. |
 | **Texto livre** | Resumo ou explicação do texto digitado; **não consulta automaticamente** a base fiscal. |
 
-A interpretação de perguntas fiscais é restrita a operações controladas, sem SQL escrito pelo modelo. Quando uma pergunta usa a expressão “investiu”, a resposta esclarece que o indicador disponível é **despesa liquidada**. Na rota de perguntas, a resposta numérica continua disponível sem o Qwen; a explicação adicional é opcional.
+A interpretação de perguntas fiscais é restrita a operações controladas, sem SQL escrito pelo modelo. O módulo `services/perguntas_fiscais.py` consulta diretamente os CSVs validados do Siconfi, IBGE e CLP. Ele permite consultar **a posição de uma UF no ranking nominal**, a **despesa nominal por habitante** e **a posição no ranking per capita**, além de posições e pontuações **publicadas pelo CLP** (pilares Educação e Segurança Pública). Os rankings fiscais não representam o ranking CLP. Quando uma pergunta usa “investiu”, a resposta esclarece que o indicador é **despesa liquidada**. A resposta calculada funciona sem Qwen; a geração em linguagem natural é opcional.
+
+**Perguntas para experimentar em Assistente IA → Perguntar aos dados:**
+
+- `Em qual posição Goiás ficou no ranking de Educação em 2025?`
+- `Qual a posição de Goiás no ranking de Educação por habitante em 2025?`
+- `Quanto Goiás gastou por habitante com Saúde em 2025?`
+- `Quais os cinco estados com maiores gastos por habitante em Segurança Pública em 2024?`
+- `Qual a posição de Goiás no ranking CLP de Educação em 2025?`
+
+O indicador per capita utiliza **despesa liquidada da mesma UF e exercício ÷ população IBGE**; com “as três funções” ou quando não é informada uma função específica, representa somente o subtotal Educação + Saúde + Segurança Pública, nunca o orçamento integral. Nesse último caso, a resposta informa explicitamente qual recorte assumiu. A posição fiscal é calculada antes de selecionar uma UF específica (entre as 27). Para o CLP, a posição e a nota são as publicadas na edição escolhida, e não um cálculo sobre valores de despesa. **Não há ranking CLP de Saúde** nessa base.
 
 A engenharia de prompts possui três versões: **Básico**, **Estruturado** e **Fundamentado**, com três formatos de saída. O limite padrão é de **384 novos tokens** (máximo, não obrigação de gerar 384). `scripts/avaliar_prompts.py` registra as respostas, entradas, saídas e durações. No [experimento real](documentacao/experimentos/avaliacao_prompts_final.json) com um documento do Siconfi, os prompts Básico e Estruturado concluíram as respostas; o Fundamentado chegou ao limite de 384 tokens e foi interrompido. Trata-se de **uma execução por configuração**, insuficiente para afirmar superioridade estatística de qualquer prompt. A [análise experimental](documentacao/AVALIACAO_EXPERIMENTAL_PROMPTS.md) discute fidelidade, cobertura e clareza, sem atribuir notas automáticas.
 
@@ -240,7 +250,7 @@ A versão atual do projeto foi novamente verificada com:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-**Resultado da versão atual, após a melhoria de Arquivos e exportações de 05/12/2026: 291 testes automatizados aprovados, dez avisos de depreciação e nenhuma falha.** A versão anterior, após a integração IBGE/CLP, contava com 273 testes; nesta etapa foram adicionados dezoito testes para importação, exportação e navegação, sem mexer no cache ou no estado de sessão. Os testes cobrem dados e paginação, Siconfi, estatísticas, navegação, contratos Pydantic, HTTP e erros, coleta Web, sumarização, prompts, perguntas fiscais e integração do dashboard. O serviço de IA é simulado nos testes automatizados para evitar carregar pesos e GPU. A verificação estrutural do CSV oficial confirmou cobertura completa de 405 combinações, sem duplicidades.
+**Resultado da atualização das perguntas fiscais de 06/12/2026: 310 testes automatizados aprovados, dez avisos e nenhuma falha.** Os 291 testes existentes continuaram aprovados; foram adicionados 19 testes de ranking por UF, despesa por habitante, ranking CLP, fontes IBGE e tratamento de dados ausentes. Na etapa anterior, Arquivos e exportações haviam elevado o total de 273 para 291 testes. Os testes cobrem dados e paginação, Siconfi, estatísticas, navegação, contratos Pydantic, HTTP e erros, coleta Web, sumarização, prompts, perguntas fiscais e integração do dashboard. O serviço de IA é simulado nos testes automatizados para evitar carregar pesos e GPU. A verificação estrutural do CSV oficial confirmou cobertura completa de 405 combinações, sem duplicidades.
 
 Além disso, **o autor informou que testou a aplicação completa em seu computador e não encontrou problemas**, incluindo os recursos em funcionamento no ambiente local. Essa é uma **validação manual informada pelo autor**, distinta da bateria automatizada e de uma avaliação formal com usuários externos. O Qwen também produziu resultados reais documentados nos testes HTTP e no experimento dos três prompts; os valores e durações foram preservados sem alterações.
 
@@ -284,7 +294,7 @@ Os arquivos originais estão em [`documentacao/evidencias/`](documentacao/eviden
 
 - Os valores do Siconfi são declarações fiscais e não foram auditados independentemente pela aplicação; a análise não garante correção substancial de cada declaração.
 - O **subtotal** mostrado no dashboard inclui somente as funções selecionadas; não deve ser chamado de orçamento total do estado. As porcentagens são relativas ao mesmo recorte.
-- Há despesa **nominal por habitante** com população IBGE e rankings de pilares CLP. **Não há IPCA aplicado**, classificação de Saúde ou inferência de eficiência e causalidade. O campo de perguntas em linguagem natural ainda cobre as consultas nominais originais; a nova aba é independente do Qwen.
+- Há despesa **nominal por habitante** com população IBGE e rankings de pilares CLP. **Não há IPCA aplicado**, classificação de Saúde ou inferência de eficiência e causalidade. O campo **Perguntar aos dados** agora também consulta o indicador por habitante, posições fiscais e classificação CLP usando as mesmas bases locais; o Qwen continua opcional.
 - O Qwen gera texto e pode produzir informações incorretas. Valores financeiros devem ser conferidos nos campos calculados em Python e nas fontes indicadas.
 - O projeto não possui mecanismo RAG vetorial, memória conversacional persistente nem agente autônomo. O assistente usa os documentos selecionados e consultas fiscais controladas.
 - O cadastro de despesas manuais não dispõe de autenticação. **Mantenha a API em `127.0.0.1`**; não exponha o serviço publicamente sem segurança adicional.
@@ -373,4 +383,11 @@ Na aba **Gastos públicos → Por habitante e rankings**, estão disponíveis a 
 
 As novas rotas de dados estruturados não dependem de conexão à Internet em tempo de uso, de GPU nem do Qwen. As classificações são publicadas por uma instituição independente e **não** têm origem nos cálculos financeiros.
 
-**Evidência registrada:** 291 testes automatizados aprovados, 10 avisos, 0 falhas, conforme o relatório anterior. As capturas reais de 06/12/2026 do dashboard e de uma resposta do Qwen estão incorporadas a este README. A revisão do PDF de apresentação permanece como atividade separada.
+**Evidência histórica (05/12/2026):** 291 testes automatizados aprovados, 10 avisos e 0 falhas. **Resultado atual (06/12/2026):** 310 testes aprovados, 10 avisos e 0 falhas, conforme o relatório de testes. As capturas reais de 06/12/2026 do dashboard e de uma resposta do Qwen estão incorporadas a este README. A revisão do PDF de apresentação permanece como atividade separada.
+
+
+## Atualização de 06/12/2026 — perguntas sobre ranking e por habitante
+
+O assistente passou a aproveitar a base populacional IBGE e as posições CLP que já eram exibidas na aba **Por habitante e rankings**. A rota `POST /ia/perguntar_dados` agora reconhece consultas de posição de UF (entre 27), valor nominal por habitante, ranking fiscal per capita, o subtotal declarado das três funções e posição no ranking de pilares CLP. Posições do CLP **não** são calculadas com gastos públicos. Para saúde, há consultas fiscais nominais/per capita, mas não classificação CLP.
+
+Foram preservadas as 3 capturas de tela reais na seção **Evidências visuais da aplicação**, sem alterá-las nem apresentar resultados novos como se tivessem sido capturados. **Testes automatizados:** 310 aprovados, 10 avisos e 0 falhas; testes reais com Qwen na GPU devem ser repetidos pelo usuário após a instalação. Consulte [`documentacao/PERGUNTAS_DADOS_OFICIAIS.md`](documentacao/PERGUNTAS_DADOS_OFICIAIS.md).

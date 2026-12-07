@@ -17,6 +17,7 @@ from api.routes.sumarizacao import router as sumarizacao_router
 from api.routes.perguntas import router as perguntas_router
 from api.schemas.geral import ConteudoWeb, ResumoEstatisticas, SaudeAPI
 from api.routes.dados_oficiais import router as oficiais_router
+from api.routes.indicadores_externos import router as indicadores_router
 from filelock import FileLock
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -42,6 +43,7 @@ app.include_router(ia_router)
 app.include_router(sumarizacao_router)
 app.include_router(perguntas_router)
 app.include_router(oficiais_router)
+app.include_router(indicadores_router)
 
 
 class NovaDespesa(BaseModel):
