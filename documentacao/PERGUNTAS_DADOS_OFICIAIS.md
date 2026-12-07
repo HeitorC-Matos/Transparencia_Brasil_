@@ -11,7 +11,7 @@ A aba **Perguntar aos dados**, no Assistente IA, permite consultar os registros 
 
 ## Dados e critérios
 
-Base: `data/siconfi/despesas_oficiais.csv`, mantida separada de `data/amostra_dados.csv`. Dados declaratórios do Siconfi, **RREO Anexo 02, sexto bimestre, despesas liquidadas acumuladas**, exceto intraorçamentárias, no nível dos governos estaduais e do Distrito Federal. **Não inclui governos municipais**. A soma das três funções (Educação, Saúde e Segurança Pública) **não corresponde ao orçamento total**. Os valores são nominais, sem correção inflacionária; não há população integrada e, portanto, não existe indicador per capita nesta ferramenta.
+Base: `data/siconfi/despesas_oficiais.csv`, mantida separada de `data/amostra_dados.csv`. Dados declaratórios do Siconfi, **RREO Anexo 02, sexto bimestre, despesas liquidadas acumuladas**, exceto intraorçamentárias, no nível dos governos estaduais e do Distrito Federal. **Não inclui governos municipais**. A soma das três funções (Educação, Saúde e Segurança Pública) **não corresponde ao orçamento total**. Os valores são nominais, sem correção inflacionária; a população IBGE foi integrada na aba **Por habitante e rankings**, mas **este campo de perguntas em linguagem natural** não calcula per capita nem consulta CLP; para isso, use a aba específica.
 
 A palavra *investiu*, usada informalmente pelo cidadão, é interpretada como *despesa liquidada na função*. A resposta adverte que essa métrica não é necessariamente investimento de capital. A ferramenta não afirma que os dados tenham sido auditados independentemente.
 

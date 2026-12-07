@@ -4,18 +4,33 @@ Aplicação de **Ciência de Dados e inteligência artificial** para consultar, 
 
 O problema que motivou o trabalho é a dificuldade de encontrar, comparar e compreender dados fiscais divulgados em formatos técnicos. A solução apresenta gráficos e tabelas interativas, deixa visíveis os critérios e as fontes e oferece resumos e explicações em linguagem simples. Seu alinhamento principal é com o **ODS 16** (especialmente as metas 16.6 e 16.10) e com a dimensão de **Governança (G)** do ESG: acesso à informação, transparência e possibilidade de acompanhamento das despesas. **O sistema não avalia a eficiência dos governos nem comprova efeitos ambientais ou sociais das despesas.**
 
+**[Veja as capturas reais do dashboard e do Qwen em execução](#evidências-visuais-da-aplicação).**
+
 ## 1. O que o usuário encontra
 
 | Página visível | Finalidade |
 |---|---|
 | **App** | Apresentação resumida do projeto, problema, metodologia e navegação. |
-| **Gastos públicos** | Dashboard nacional: filtros por UF, exercício e função; gráficos, ranking, série histórica, comparações, estatísticas detalhadas e insights com Qwen. |
+| **ODS 16 e transparência** | Explicação das metas 16.6 e 16.10, relação com o projeto e exemplos de uso para cidadãos e jornalistas. Funciona sem ativar o Qwen. |
+| **Gastos públicos** | Dashboard nacional: filtros por UF, exercício e função; despesas nominais e por habitante (IBGE), posições e pontuações do CLP em Educação e Segurança, gráficos, estatísticas e insights com Qwen sobre despesas nominais. |
 | **Dados oficiais** | Consulta dos registros consolidados do Siconfi, cobertura, critérios, fontes e exportação. |
 | **Conteúdo da Web** | Textos institucionais obtidos por Beautiful Soup e Selenium, com metadados. |
-| **API FastAPI** | Contratos HTTP, documentação das rotas e mensagens de erro. |
+| **Arquivos e exportações** | Importação temporária e validação de CSV, downloads oficiais Siconfi/IBGE/CLP e demonstração de consultas/cadastros na FastAPI. A documentação das rotas permanece em `/docs`. |
 | **Assistente IA** | Perguntas fiscais e sobre o ODS 16, categoria própria de Governança ESG, síntese fiscal, resumo de documentos coletados e texto livre. |
 
-A página **App não repete o dashboard**. As visualizações estatísticas e os insights relacionados aos filtros ficam em **Gastos públicos**. O **Assistente IA** concentra a interação textual. Os recursos históricos da primeira amostra continuam armazenados para demonstração e testes, mas não aparecem como uma segunda página de despesas.
+A página **ODS 16 e transparência** aparece imediatamente depois de **App**. Ela explica a contribuição do projeto em linguagem simples e traz exemplos de como transformar uma comparação em um pedido de informação ou pauta jornalística, sem depender da IA. A categoria ODS 16 no **Assistente IA** foi mantida para perguntas adicionais.
+
+A página **App não repete o dashboard**. As visualizações estatísticas e os insights relacionados aos filtros ficam em **Gastos públicos**. O **Assistente IA** concentra a interação textual. A interface de demonstração da FastAPI está reunida com **Arquivos e exportações**; a API e seus endpoints continuam os mesmos. Os recursos históricos da primeira amostra continuam armazenados para demonstração e testes, mas não aparecem como uma segunda página de despesas.
+
+### Arquivos e exportações (critério 2.4)
+
+A página reúne três áreas em abas: **Exportar dados**, **Importar CSV** e **API FastAPI**. Com os serviços locais ativos, é possível baixar (1) registros nominais do Siconfi, mantendo URL de origem; (2) despesas por habitante, com os mesmos cálculos do dashboard e a população do IBGE; e (3) posições e pontuações do CLP, sem refazer suas classificações. Os filtros selecionam ano, UFs e, quando aplicável, funções fiscais ou área do ranking. Para Saúde, permanece a explicação metodológica, sem exportar ranking inexistente.
+
+O envio de CSV aceita **UTF-8**, até **5 MB**, **50 mil linhas** e **80 colunas**. Há conferência de estrutura, prévia, quantidade de registros, campos vazios e linhas repetidas, além de download de uma cópia conferida. **A importação não envia o CSV à FastAPI e não o incorpora ao Siconfi, IBGE, CLP ou à amostra histórica.** Os dados permanecem apenas durante a interação com o arquivo no Streamlit; não foi adicionada persistência. O recurso de cache e o estado de sessão da aplicação **não foram modificados** nesta etapa.
+
+A aba **API FastAPI** preserva a demonstração dos endpoints `GET /despesas`, `GET /estatisticas` e `POST /despesas`, claramente identificados como históricos ou manuais, sem confundi-los com os dados fiscais oficiais. A API continua acessível em `http://127.0.0.1:8000/docs`. Caso a API esteja desligada, a importação de CSV continua disponível; os downloads oficiais exigem consulta aos serviços. Para detalhes sobre validações e limites, consulte [Arquivos e exportações](documentacao/ARQUIVOS_E_EXPORTACOES.md).
+
+**Como medimos os objetivos:** o [Project Charter](documentacao/PROJECT_CHARTER.md), na seção 2, reúne uma tabela com metas de cobertura, rastreabilidade e testes já conferidos. Ele também define duas metas de uso ligadas às metas 16.6 e 16.10 do ODS 16, que ainda precisam ser avaliadas com usuários. Essas metas não representam indicadores oficiais da ONU.
 
 ## 2. O ciclo de Ciência de Dados
 
@@ -46,7 +61,7 @@ A base incluída no repositório contém:
 
 Os dados estão em `data/siconfi/despesas_oficiais.csv`; `data/siconfi/manifesto.json` descreve os critérios da extração e a cobertura. Há campos de origem, data e identificadores para rastreabilidade. A validação estrutural identificou 405 registros, sem duplicidades nas combinações e sem pendências no manifesto; **essa conferência não equivale a auditoria independente dos números informados pelos entes ao Siconfi**.
 
-Os gráficos exibem valores **nominais de despesas liquidadas**, não necessariamente investimentos de capital. Quando a página mostra o **total** de uma UF, trata-se do **subtotal das funções selecionadas**, e não de todas as funções ou do orçamento inteiro daquele governo. Percentuais de composição também consideram apenas essas funções. Registros ausentes nunca são convertidos automaticamente em zero. A série populacional oficial do IBGE e a correção monetária pelo IPCA **não foram integradas**, de modo que não há indicador oficial por habitante nem comparação em valores reais corrigidos da inflação.
+Os gráficos exibem valores **nominais de despesas liquidadas**, não necessariamente investimentos de capital. Quando a página mostra o **total** de uma UF, trata-se do **subtotal das funções selecionadas**, e não de todas as funções ou do orçamento inteiro daquele governo. Percentuais de composição também consideram apenas essas funções. Registros ausentes nunca são convertidos automaticamente em zero. A série populacional do IBGE **foi integrada** para calcular despesas **nominais por habitante**. Não há correção monetária pelo IPCA: nem valores por habitante nem despesas nominais representam reais de poder de compra constante.
 
 A [metodologia completa](documentacao/DADOS_OFICIAIS_SICONFI.md) registra as regras do RREO; o [guia de estatísticas](documentacao/ESTATISTICAS_NACIONAIS.md) descreve os cálculos. Os arquivos brutos de cache não precisam ser publicados: o código de coleta, o CSV consolidado e o manifesto permitem examinar e reproduzir o processo.
 
@@ -64,11 +79,17 @@ O catálogo de sumarização utiliza os **quatro documentos institucionais colet
 
 ## 5. Dashboard e análises estatísticas
 
-A página **Gastos públicos** consulta a FastAPI para carregar os registros oficiais. Os filtros compartilhados permitem selecionar **uma, várias ou todas as UFs**, um exercício de 2021 a 2025 e as funções desejadas. O painel oferece indicadores resumidos, barras de despesas por função, classificação das UFs e evolução nominal. As análises detalhadas incluem **distribuição percentual, rankings e regiões, comparação direta entre duas UFs, perfil individual, evolução histórica, matriz e estatísticas descritivas** (média, mediana, mínimo, máximo e amplitude). Também é possível exportar registros do recorte em CSV.
+A página **Gastos públicos** consulta a FastAPI para carregar os registros oficiais. A aba **Por habitante e rankings** oferece despesa nominal e por habitante, usa população IBGE (135 registros, 2021–2025) e exibe posição e pontuação dos pilares Educação e Segurança do CLP (270 registros, 2021–2025); na opção Saúde exibe texto explicativo impessoal, sem ranking. A descrição da fonte e a data de edição ficam disponíveis no painel. [Conheça a metodologia IBGE e CLP](documentacao/POPULACAO_IBGE_E_RANKINGS_CLP.md). Os filtros compartilhados permitem selecionar **uma, várias ou todas as UFs**, um exercício de 2021 a 2025 e as funções desejadas. O painel oferece indicadores resumidos, barras de despesas por função, classificação das UFs e evolução nominal. As análises detalhadas incluem **distribuição percentual, rankings e regiões, comparação direta entre duas UFs, perfil individual, evolução histórica, matriz e estatísticas descritivas** (média, mediana, mínimo, máximo e amplitude). Também é possível exportar registros do recorte em CSV.
 
 As agregações só são apresentadas quando há cobertura suficiente; a interface informa a fonte e as lacunas. No próprio dashboard, o usuário pode clicar em **Explicar os gráficos selecionados com Qwen**. Os valores já calculados pelo Python são enviados ao modelo somente quando a explicação é solicitada; se o Qwen falhar, os gráficos e números permanecem disponíveis.
 
 Consulte o [guia do dashboard](documentacao/DASHBOARD_INTEGRADO.md) e o [guia das perguntas fiscais](documentacao/PERGUNTAS_DADOS_OFICIAIS.md).
+
+### Gráficos com unidades explícitas
+
+Os gráficos fiscais do painel **Gastos públicos**, das **Análises detalhadas** e da página **Dados oficiais** usam **Plotly** (biblioteca de gráficos interativos). Cada gráfico tem título descritivo e eixos identificados: **Despesa liquidada (R$ nominais)** nos valores financeiros, **Participação nas três funções (%)** nos gráficos de composição e **Exercício financeiro** nas séries históricas. As séries não substituem anos ausentes por zeros. O rótulo **R$ nominais** significa que os valores não foram corrigidos pela inflação; não representam valores corrigidos pela inflação nem gastos totais de cada governo. O gráfico da aba Por habitante e rankings usa seu próprio eixo **Despesa por habitante (R$ nominais)**.
+
+**Exemplo para apresentação:** na função Educação e no exercício de 2025, compare duas ou mais UFs; os valores devem ser lidos como despesas liquidadas declaradas ao Siconfi, sem deduzir eficiência a partir do ranking. O gráfico apresenta os dados que o Python já calculou: Plotly apenas os representa, e Qwen não altera esses números.
 
 ## 6. Inteligência artificial: funcionalidades implementadas
 
@@ -141,7 +162,20 @@ O tratamento de falhas distingue **422** (entrada inválida), **429** (outra ger
 
 Requisitos da instalação testada: **Python 3.11**, **16 GB de RAM**, GPU NVIDIA com CUDA e **aproximadamente 8 GB de VRAM** para o Qwen configurado. Sem GPU/pesos, o projeto ainda disponibiliza as rotas e os gráficos que não exigem geração pelo modelo.
 
-Na raiz do projeto:
+### 8.1. Baixando o projeto pelo GitHub
+
+Inicialmente, precisamos obter os arquivos do projeto. Se o Git estiver instalado, abra o PowerShell e execute:
+
+```powershell
+git clone https://github.com/HeitorC-Matos/Transparencia_Brasil_.git
+cd Transparencia_Brasil_
+```
+
+Esses comandos baixam o repositório e abrem sua pasta. Também é possível acessar o GitHub, selecionar **Code → Download ZIP**, extrair o arquivo e abrir o PowerShell na pasta que contém `app.py`.
+
+### 8.2. Instalando e executando
+
+Na raiz do projeto, crie o ambiente virtual (uma pasta separada para as bibliotecas usadas na aplicação) e instale as dependências:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -149,15 +183,16 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Para utilizar o Qwen local, instale uma edição de **PyTorch/CUDA compatível com driver e ambiente** (a instalação informada utilizou PyTorch com CUDA 12.6), além das dependências específicas:
+Para utilizar o Qwen local, é necessário instalar também o **PyTorch com CUDA** (biblioteca que permite utilizar a GPU). A versão deve ser compatível com o driver NVIDIA; no computador utilizado no projeto, foi adotada a edição CUDA 12.6:
 
 ```powershell
+.\.venv\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu126
 .\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
 .\.venv\Scripts\python.exe scripts/diagnostico_gpu.py
 .\.venv\Scripts\python.exe scripts/baixar_modelo.py
 ```
 
-O download do modelo é necessário somente na **primeira instalação**; não repita o processo para aplicar as atualizações incrementais.
+O download do modelo é necessário somente na **primeira instalação**; não repita o processo para aplicar as atualizações incrementais. O passo a passo para instalar o PyTorch e verificar a placa de vídeo está no [guia da IA local](documentacao/GUIA_LLM_LOCAL.md).
 
 Em dois terminais na pasta do projeto:
 
@@ -175,7 +210,7 @@ Em dois terminais na pasta do projeto:
 
 Acesse **http://localhost:8501** e **http://127.0.0.1:8000/docs**. As variáveis de ambiente `TP3_API_URL`, `TP3_DATA_DIR`, `TP4_MODEL_DIR` e `TP4_LLM_MAX_SECONDS` são **nomes internos legados, preservados para compatibilidade** com instalações existentes; não aparecem em nomes de arquivos ou pastas. O [guia de instalação](documentacao/GUIA_LLM_LOCAL.md) traz os passos técnicos adicionais. Evite múltiplos workers com a mesma GPU.
 
-Para repetir coletas, quando necessário:
+### 8.3. Repetindo as coletas (opcional)
 
 ```powershell
 .\.venv\Scripts\python.exe coleta_web.py
@@ -186,6 +221,17 @@ Para repetir coletas, quando necessário:
 
 Coletar novamente exige Internet e, no caso do Selenium, navegador e driver compatíveis. A base fiscal consolidada já está no projeto: **não é necessário repetir a coleta para abrir o dashboard**.
 
+### 8.4. Sobre a publicação em um servidor (deploy)
+
+O GitHub armazena os arquivos do projeto, mas não mantém o Streamlit e o Qwen executando. Nesta versão, a execução completa foi preparada para um **computador local com GPU compatível**. Em um servidor, seria necessário instalar as mesmas dependências, disponibilizar os pesos do modelo e configurar o acesso à aplicação.
+
+**Obs.:** a API contém rotas sem autenticação. Por isso, ela deve continuar em `127.0.0.1` (acesso apenas no próprio computador). Uma publicação aberta na internet exigiria autenticação e outras medidas de segurança, que não foram implementadas neste trabalho.
+
+
+### Uso prático: decisão apoiada pelo painel (ODS 16)
+
+Uma cidadã ou um jornalista pode **identificar um recorte que mereça esclarecimento**: selecionar Educação, exercício de 2025, comparar UFs ou observar a evolução histórica e registrar uma diferença nominal relevante. Em seguida, pode **abrir a URL original do Siconfi**, conferir o demonstrativo e formular uma **pergunta específica ou pedido de acesso à informação** ao órgão público responsável; um jornalista pode elaborar uma pauta com fonte identificada. A decisão auxiliada é **qual valor verificar e qual informação complementar solicitar**, não julgar a eficiência, a legalidade ou a qualidade da política pública apenas pelo montante gasto. Esse encadeamento é a contribuição prática do projeto à meta **16.6** (instituições responsáveis e transparentes) e à **16.10** (acesso público à informação) do **ODS 16**, dentro do eixo Governança (G) do ESG.
+
 ## 9. Testes e evidências
 
 A versão atual do projeto foi novamente verificada com:
@@ -194,7 +240,7 @@ A versão atual do projeto foi novamente verificada com:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-**Resultado da versão atual: 259 testes automatizados aprovados, oito avisos de depreciação e nenhuma falha.** Os testes cobrem dados e paginação, Siconfi, estatísticas, navegação, contratos Pydantic, HTTP e erros, coleta Web, sumarização, prompts, perguntas fiscais e integração do dashboard. O serviço de IA é simulado nos testes automatizados para evitar carregar pesos e GPU. A verificação estrutural do CSV oficial confirmou cobertura completa de 405 combinações, sem duplicidades.
+**Resultado da versão atual, após a melhoria de Arquivos e exportações de 05/12/2026: 291 testes automatizados aprovados, dez avisos de depreciação e nenhuma falha.** A versão anterior, após a integração IBGE/CLP, contava com 273 testes; nesta etapa foram adicionados dezoito testes para importação, exportação e navegação, sem mexer no cache ou no estado de sessão. Os testes cobrem dados e paginação, Siconfi, estatísticas, navegação, contratos Pydantic, HTTP e erros, coleta Web, sumarização, prompts, perguntas fiscais e integração do dashboard. O serviço de IA é simulado nos testes automatizados para evitar carregar pesos e GPU. A verificação estrutural do CSV oficial confirmou cobertura completa de 405 combinações, sem duplicidades.
 
 Além disso, **o autor informou que testou a aplicação completa em seu computador e não encontrou problemas**, incluindo os recursos em funcionamento no ambiente local. Essa é uma **validação manual informada pelo autor**, distinta da bateria automatizada e de uma avaliação formal com usuários externos. O Qwen também produziu resultados reais documentados nos testes HTTP e no experimento dos três prompts; os valores e durações foram preservados sem alterações.
 
@@ -208,13 +254,37 @@ Com a FastAPI aberta, podem ser executados testes complementares:
 .\.venv\Scripts\python.exe scripts/avaliar_prompts.py
 ```
 
-Os scripts de inferência precisam dos pesos e da GPU; os scripts de diagnóstico podem funcionar sem carregar o modelo. Os resultados históricos, as limitações e os testes estão registrados no [relatório geral](documentacao/RELATORIO_TESTES.md), nos [testes locais da IA](documentacao/RESULTADOS_TESTES_IA_LOCAL.md) e na [apresentação da solução](documentacao/APRESENTACAO_DA_SOLUCAO.md).
+Os endpoints IBGE e CLP respondem diretamente com os CSVs validados, sem GPU; os scripts de inferência precisam dos pesos e da GPU; os scripts de diagnóstico podem funcionar sem carregar o modelo. Os resultados históricos, as limitações e os testes estão registrados no [relatório geral](documentacao/RELATORIO_TESTES.md), nos [testes locais da IA](documentacao/RESULTADOS_TESTES_IA_LOCAL.md) e na [apresentação da solução](documentacao/APRESENTACAO_DA_SOLUCAO.md).
+
+### Evidências visuais da aplicação
+
+As imagens abaixo são **capturas reais da aplicação executada localmente em 06/12/2026**, com Streamlit; a última mostra também uma geração efetiva pelo Qwen local via FastAPI. Elas comprovam a apresentação das telas e a execução registrada, **não substituem testes de todas as funcionalidades nem auditoria independente dos dados**.
+
+**1. Dashboard de Gastos públicos — filtros, gráficos e ranking nominal (2025)**
+
+![Aplicação Streamlit em execução: filtros por UF, ano e função, gráficos de despesas liquidadas e ranking nominal das UFs em 2025](documentacao/evidencias/dashboard_gastos_rankings_2025.webp)
+
+*Figura 1 — Página Gastos públicos com filtros, subtotal do recorte, gráfico por função e ranking nominal das UFs. Valores em reais correntes, sem correção inflacionária.*
+
+**2. Dashboard — despesas por habitante com população IBGE (2025)**
+
+![Tabela e gráfico do dashboard exibindo população do IBGE, despesas nominais e despesas nominais por habitante em 2025](documentacao/evidencias/dashboard_despesa_por_habitante_2025.webp)
+
+*Figura 2 — Aba Por habitante e rankings: despesa por habitante calculada com a população da UF no exercício correspondente; o recorte mostrado considera Educação, Saúde e Segurança Pública.*
+
+**3. Assistente IA — resposta realmente produzida pelo Qwen local**
+
+![Assistente IA no Streamlit mostrando explicação gerada pelo Qwen3-4B-Instruct-2507 sobre a diferença entre valor nominal e real, identificando modelo, tokens e tempo de geração](documentacao/evidencias/qwen_resposta_real.webp)
+
+*Figura 3 — Resposta real do Qwen3-4B-Instruct-2507, em processamento de texto livre sobre valores nominais e reais, com indicação de modelo, tokens e duração no backend. Este exemplo demonstra geração de texto, não uma consulta de ranking ou gasto por habitante.*
+
+Os arquivos originais estão em [`documentacao/evidencias/`](documentacao/evidencias/). Para reproduzir as telas, inicie o Streamlit e a FastAPI conforme a seção 8; a geração pelo Qwen requer os pesos locais e PyTorch/CUDA configurados.
 
 ## 10. Limitações e cuidados metodológicos
 
 - Os valores do Siconfi são declarações fiscais e não foram auditados independentemente pela aplicação; a análise não garante correção substancial de cada declaração.
 - O **subtotal** mostrado no dashboard inclui somente as funções selecionadas; não deve ser chamado de orçamento total do estado. As porcentagens são relativas ao mesmo recorte.
-- Não há população oficial anual integrada, despesa per capita, IPCA aplicado ou inferência sobre qualidade de serviços, eficiência e causalidade.
+- Há despesa **nominal por habitante** com população IBGE e rankings de pilares CLP. **Não há IPCA aplicado**, classificação de Saúde ou inferência de eficiência e causalidade. O campo de perguntas em linguagem natural ainda cobre as consultas nominais originais; a nova aba é independente do Qwen.
 - O Qwen gera texto e pode produzir informações incorretas. Valores financeiros devem ser conferidos nos campos calculados em Python e nas fontes indicadas.
 - O projeto não possui mecanismo RAG vetorial, memória conversacional persistente nem agente autônomo. O assistente usa os documentos selecionados e consultas fiscais controladas.
 - O cadastro de despesas manuais não dispõe de autenticação. **Mantenha a API em `127.0.0.1`**; não exponha o serviço publicamente sem segurança adicional.
@@ -232,6 +302,8 @@ Transparencia_Brasil_/
 ├── scripts/                      # Coleta, diagnóstico, avaliação e verificação
 ├── data/
 │   ├── siconfi/                  # Base oficial, manifesto e critérios
+│   ├── ibge/                     # População por UF/ano, 2021–2025
+│   ├── clp/                      # Notas e posições por pilar/edição
 │   ├── llm/                      # Corpus preparado e manifesto
 │   ├── conteudo_web.csv          # Três documentos institucionais
 │   ├── conteudo_selenium.csv     # Um documento coletado por navegador
@@ -255,6 +327,7 @@ Documentos principais:
 | Modelo e instalação | [GUIA_LLM_LOCAL.md](documentacao/GUIA_LLM_LOCAL.md) |
 | Engenharia de prompts | [SUMARIZACAO_COM_LLM.md](documentacao/SUMARIZACAO_COM_LLM.md) e [AVALIACAO_EXPERIMENTAL_PROMPTS.md](documentacao/AVALIACAO_EXPERIMENTAL_PROMPTS.md) |
 | Resultado real dos prompts | [JSON](documentacao/experimentos/avaliacao_prompts_final.json) |
+| População e rankings externos | [POPULACAO_IBGE_E_RANKINGS_CLP.md](documentacao/POPULACAO_IBGE_E_RANKINGS_CLP.md) |
 | Dashboard e consultas fiscais | [DASHBOARD_INTEGRADO.md](documentacao/DASHBOARD_INTEGRADO.md), [PERGUNTAS_DADOS_OFICIAIS.md](documentacao/PERGUNTAS_DADOS_OFICIAIS.md) |
 | Testes e contratos | [RELATORIO_TESTES.md](documentacao/RELATORIO_TESTES.md), [API.md](documentacao/API.md) |
 | Apresentação e argumentação | [PDF](documentacao/APRESENTACAO_DA_SOLUCAO.pdf), [DOCX](documentacao/APRESENTACAO_DA_SOLUCAO.docx) e [Markdown](documentacao/APRESENTACAO_DA_SOLUCAO.md) |
@@ -263,14 +336,17 @@ A versão do GitHub inclui código, documentação, manifesto e base fiscal cons
 
 O projeto teve uma evolução progressiva: amostra ilustrativa de três UFs; coleta Web e estrutura de dados; FastAPI com validações e tratamento de erros; Qwen local quantizado; base fiscal nacional; sumarização e consultas em linguagem natural; reorganização do dashboard; documentação TDSP e apresentação final. As decisões e os resultados estão registrados nos documentos acima, e o [uso de IA no desenvolvimento](DECLARACAO_USO_IA.txt) está declarado separadamente.
 
-## 12. ODS 16 e Governança: explicação interativa pelo Qwen
+## 12. ODS 16 e Governança: página de leitura e perguntas ao Qwen
 
-**Esta é uma funcionalidade da própria aplicação, não um documento isolado de evidência.** Foi criada para que uma pessoa possa perguntar diretamente como o Transparência Brasil se relaciona com o **ODS 16 — Paz, Justiça e Instituições Eficazes** e com o eixo **Governança (G)** de ESG.
+**A nova página “ODS 16 e transparência” está em segundo lugar no menu, logo abaixo de App.** Ela reúne uma explicação breve das metas 16.6 e 16.10, mostra a ligação com os dados do Siconfi e permite alternar entre exemplos de uso por um cidadão ou jornalista. Também apresenta os limites dos dados e links para Gastos públicos, Assistente IA e ONU Brasil. Essa página funciona mesmo sem a FastAPI ou o Qwen ativos.
 
-### Duas maneiras de perguntar
+**A explicação por IA continua funcionando na área Assistente IA.** Foi criada para que uma pessoa possa perguntar diretamente como o Transparência Brasil se relaciona com o **ODS 16 — Paz, Justiça e Instituições Eficazes** e com o eixo **Governança (G)** de ESG.
 
-1. Em **Assistente IA → Perguntar aos dados**, digite, por exemplo, **“Como o Transparência Brasil contribui para o ODS 16?”**. A aplicação reconhece o assunto e muda do motor de cálculos fiscais para o contexto documental, sem prejudicar as perguntas de despesas.
-2. Em **Assistente IA → ODS 16 e Governança**, utilize a **categoria exclusiva** com perguntas sugeridas sobre as metas **16.6** e **16.10**, acesso à informação, transparência e controle social, ou escreva sua própria pergunta.
+### Como explorar a nova página e perguntar
+
+1. Abra **ODS 16 e transparência**, logo depois de **App**, para entender a relação do projeto com as metas da ONU sem carregar o modelo.
+2. Em **Assistente IA → Perguntar aos dados**, digite, por exemplo, **“Como o Transparência Brasil contribui para o ODS 16?”**. A aplicação reconhece o assunto e muda do motor de cálculos fiscais para o contexto documental, sem prejudicar as perguntas de despesas.
+3. Em **Assistente IA → ODS 16 e Governança**, utilize a **categoria exclusiva** com perguntas sugeridas sobre as metas **16.6** e **16.10**, acesso à informação, transparência e controle social, ou escreva sua própria pergunta.
 
 ### De onde vem a resposta
 
@@ -289,3 +365,12 @@ Com a FastAPI e o Streamlit executando, abra **Assistente IA → ODS 16 e Govern
 ```
 
 A execução **real dessa nova explicação pelo Qwen** deverá ser validada na instalação local com os pesos e a GPU disponíveis; os testes automatizados simulam a geração e conferem os contratos sem atribuir respostas inventadas ao modelo. Consulte também [`documentacao/ODS16_E_GOVERNANCA_INTERATIVA.md`](documentacao/ODS16_E_GOVERNANCA_INTERATIVA.md).
+
+
+## Atualização de 05/12/2026 — IBGE e CLP
+
+Na aba **Gastos públicos → Por habitante e rankings**, estão disponíveis a **despesa nominal** e a **despesa nominal por habitante** para qualquer UF e exercício de 2021–2025. O Python calcula o quociente com população do IBGE da mesma UF e exercício, recuperada da FastAPI. A aba também permite consultar as **posições e pontuações publicadas** pelo CLP para os pilares Educação e Segurança Pública, escolhendo a edição correspondente. Para Saúde, apresenta somente uma justificativa metodológica impessoal.
+
+As novas rotas de dados estruturados não dependem de conexão à Internet em tempo de uso, de GPU nem do Qwen. As classificações são publicadas por uma instituição independente e **não** têm origem nos cálculos financeiros.
+
+**Evidência registrada:** 291 testes automatizados aprovados, 10 avisos, 0 falhas, conforme o relatório anterior. As capturas reais de 06/12/2026 do dashboard e de uma resposta do Qwen estão incorporadas a este README. A revisão do PDF de apresentação permanece como atividade separada.

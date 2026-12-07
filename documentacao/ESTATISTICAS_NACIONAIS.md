@@ -22,7 +22,7 @@ O arquivo `data/siconfi/manifesto.json` registra a cobertura e as pendências da
 
 ## Limitações atuais
 
-As três funções selecionadas não representam todas as despesas estaduais. Os valores são nominais, sem deflacionamento pelo IPCA. O Distrito Federal reúne atribuições estaduais e municipais, o que exige cautela em comparações territoriais. **Não há despesas per capita na base oficial** porque a população do IBGE por UF/exercício ainda não foi integrada e validada. As populações da amostra ilustrativa não são utilizadas nessas estatísticas.
+As três funções selecionadas não representam todas as despesas estaduais. Os valores são nominais, sem deflacionamento pelo IPCA. O Distrito Federal reúne atribuições estaduais e municipais, o que exige cautela em comparações territoriais. A nova aba **Por habitante e rankings** calcula despesas **nominais por habitante** com a série IBGE de cada UF/ano, sem utilizar as populações da amostra ilustrativa. A ausência de correção inflacionária permanece. A metodologia IBGE/CLP está em `POPULACAO_IBGE_E_RANKINGS_CLP.md`.
 
 ## Implementação e verificação
 

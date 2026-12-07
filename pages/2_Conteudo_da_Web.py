@@ -2,6 +2,7 @@
 import pandas as pd
 import streamlit as st
 from wordcloud import WordCloud
+import plotly.express as px
 
 from utils.analises import palavras_frequentes
 from utils.api_client import APIIndisponivel, consultar_conteudo_web
@@ -30,7 +31,12 @@ frequencias = palavras_frequentes(web["texto"].tolist())
 if frequencias:
     tabela = pd.DataFrame(frequencias, columns=["Palavra", "Quantidade"])
     st.subheader("Palavras mais frequentes")
-    st.bar_chart(tabela.set_index("Palavra"))
+    fig = px.bar(tabela, x="Palavra", y="Quantidade",
+                 title="Frequência das palavras nos textos coletados",
+                 labels={"Quantidade": "Ocorrências (contagem)"})
+    fig.update_yaxes(title_text="Ocorrências (contagem)")
+    fig.update_xaxes(title_text="Palavra")
+    st.plotly_chart(fig, use_container_width=True)
     st.subheader("Nuvem de palavras")
     nuvem = WordCloud(width=900, height=400, background_color="white").generate(
         " ".join([palavra for palavra, vezes in frequencias for _ in range(vezes)])

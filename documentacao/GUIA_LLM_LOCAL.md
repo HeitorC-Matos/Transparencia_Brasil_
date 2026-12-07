@@ -10,7 +10,7 @@ O modelo é carregado **sob demanda, uma vez por processo**. Seu primeiro proces
 
 ## 2. Preparação no Windows (PowerShell)
 
-Use Python **3.11** ou **3.12**. Na pasta raiz do projeto (onde está `api/`), abra PowerShell:
+Utilize Python **3.11**, versão usada no desenvolvimento. Depois de baixar o projeto pelo GitHub e abrir sua pasta no PowerShell, execute:
 
 ```powershell
 py -3.11 --version
@@ -20,9 +20,15 @@ python -m pip install --upgrade pip
 nvidia-smi
 ```
 
-Se a ativação for bloqueada, execute `Set-ExecutionPolicy -Scope Process RemoteSigned` e repita a ativação. Se o comando `py -3.11` não funcionar, instale Python 3.11 ou utilize `py -3.12` nas duas primeiras linhas. Não misture dependências do novo ambiente virtual com outros projetos.
+Se a ativação for bloqueada, execute `Set-ExecutionPolicy -Scope Process RemoteSigned` e repita a ativação. Caso `py -3.11` não funcione, confira a instalação do Python 3.11. O ambiente `.venv` serve para manter as bibliotecas separadas de outros projetos.
 
-Instale **PyTorch com CUDA**. Como opção com suporte oficial Windows/CUDA 12.6 (exige driver NVIDIA compatível):
+Primeiro, instale as bibliotecas principais:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Depois, instale o **PyTorch com CUDA**, necessário para usar a GPU. No computador utilizado no projeto, a instalação foi realizada com a seguinte edição:
 
 ```powershell
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu126
@@ -136,7 +142,7 @@ Teste de regressão e contrato, sem carregar pesos:
 python -m pytest -q
 ```
 
-Na versão consolidada, **184 testes automatizados passaram, com oito avisos de depreciação e nenhuma falha**. Os testes de serviços e erros da IA utilizam inferência simulada para verificar fluxos e contratos; por si só, **não atestam a geração real na GPU**. Essa execução foi confirmada separadamente pelo usuário no Windows.
+Na versão de referência de **05/12/2026**, foram registrados **291 testes automatizados aprovados, dez avisos de depreciação e nenhuma falha**. Esses testes utilizam simulações para algumas respostas da IA e, portanto, **não substituem um teste real do Qwen na GPU**. Para conferir os resultados em outra instalação, execute novamente `python -m pytest -q`.
 
 Na execução local informada pelo usuário, duas respostas da API registraram 72.912 ms (primeiro carregamento e geração) e 12.906 ms (segunda geração). A GPU foi identificada em uso pelo Python e o Streamlit exibiu a resposta. A execução com a internet desconectada e uma medição detalhada da VRAM ainda não foram confirmadas. Os valores foram relatados pelo usuário, não reproduzidos neste ambiente. A busca semântica RAG sobre os 16 fragmentos ainda não foi implementada. A nova sumarização permite selecionar diretamente os textos institucionais já coletados, enquanto o endpoint legado `/processar_texto` continua processando **o texto recebido**, sem afirmar que fez busca documental.
 

@@ -24,7 +24,7 @@ Optou-se pela sumarização porque o projeto já realiza coleta com Beautiful So
 3. Combinações sem cobertura suficiente são identificadas e não são transformadas em zero. Os resultados enviados ao Qwen especificam que as três funções **não constituem o orçamento completo** e que os valores são nominais, declarados e não auditados pela aplicação.
 4. `POST /ia/sintese_fiscal` devolve a explicação e também o **contexto calculado pelo Python**, que pode ser conferido pelo usuário. Inclui URLs das declarações de origem.
 
-A síntese fiscal é uma extensão da automação textual: o Python converte dados estruturados em evidências textuais e o Qwen as transforma em explicações. Não foi integrada uma série populacional do IBGE; **não há indicadores per capita nesta base**.
+A síntese fiscal é uma extensão da automação textual: o Python converte dados estruturados em evidências textuais e o Qwen as transforma em explicações. A interface do dashboard agora calcula despesa por habitante usando o IBGE, mas a sumarização de documentos e o campo de perguntas nominais do Qwen mantêm seus contratos anteriores.
 
 ## Engenharia de prompts
 

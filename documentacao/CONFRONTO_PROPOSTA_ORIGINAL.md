@@ -10,7 +10,7 @@ Este quadro acompanha a documentação do TDSP e registra o que mudou ao longo d
 | Funções | Educação, Saúde e Segurança Pública. | As três funções estão implementadas. |
 | Total de despesas exibido | Visualização do total por estado. | O painel soma as despesas liquidadas das funções selecionadas para a UF e o exercício escolhidos. |
 | Percentual das funções | Despesa da função / total do governo. | Participação na soma das três funções analisadas. |
-| Despesa por habitante | Prevista com IBGE. | Não disponível na base oficial. |
+| Despesa por habitante | Prevista com IBGE. | Implementada na aba Por habitante e rankings, com população IBGE 2021–2025 (R$ nominais por habitante). |
 | Interface | Dashboard Streamlit. | Dashboard nacional em **Gastos públicos**. |
 | Inteligência artificial | Não era parte central da proposta. | Qwen local, resumos, explicações e perguntas fiscais. |
 

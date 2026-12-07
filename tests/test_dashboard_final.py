@@ -117,12 +117,23 @@ def test_gastos_publicos_concentra_dashboard_e_qwen_app_apenas_apresenta():
     assert "exibir_dashboard()" in pagina
     assert "exibir_dashboard()" not in app_texto
     assert "st.bar_chart" not in app_texto and "st.line_chart" not in app_texto
-    for nome in ["st.bar_chart", "st.line_chart", "sintetizar_dados_fiscais_ia(",
+    for nome in ["st.plotly_chart", "barras_valores(", "historico_valores(", "sintetizar_dados_fiscais_ia(",
                  "perguntar_dados_ia(", "Fonte", "Coleta"]:
         assert nome in ui
     assert "obter_amostra" not in ui and "amostra_dados.csv" not in ui
     assert "if gerar:" in ui
     assert "exibir_analises_detalhadas(" in ui
+    assert "st.bar_chart" not in ui and "st.line_chart" not in ui
+    from utils.graficos_fiscais import barras_valores, barras_percentuais, historico_valores
+    grafico_reais = barras_valores(pd.DataFrame({"uf": ["SP"], "valor_reais": [100.0]}),
+                                  categoria="uf", rotulo_categoria="UF", titulo="Teste fiscal")
+    assert "R$ nominais" in grafico_reais.layout.xaxis.title.text or "R$ nominais" in grafico_reais.layout.yaxis.title.text
+    grafico_pct = barras_percentuais(pd.DataFrame({"funcao": ["Saúde"], "participacao_pct": [100.0]}),
+                                    categoria="funcao", rotulo_categoria="Função", titulo="Composição")
+    assert "%" in grafico_pct.layout.yaxis.title.text
+    grafico_serie = historico_valores(pd.DataFrame({"ano": [2024, 2025], "uf": ["SP", "SP"],
+                                                    "valor_reais": [100.0, 200.0]}), titulo="Série")
+    assert "Exercício" in grafico_serie.layout.xaxis.title.text
     ia = (projeto / "pages/7_Assistente_IA.py").read_text(encoding="utf-8")
     assert "resumir_documento_ia(" in ia
     assert "Dados oficiais" in app_texto and "Assistente IA" in app_texto

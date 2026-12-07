@@ -174,6 +174,13 @@ with aba_perguntas:
 
 
 with aba_ods:
+    st.markdown(
+        "**Exemplo de ação concreta:** um jornalista pode comparar a despesa liquidada em "
+        "Educação de duas UFs em 2025, abrir a fonte do Siconfi e usar a diferença "
+        "observada para formular um pedido de esclarecimento ao órgão público responsável. "
+        "Isso apoia o acesso à informação e o controle social, sem afirmar que a diferença "
+        "comprova eficiência ou irregularidade."
+    )
     st.write(
         "**ODS 16 e Governança (ESG)** — entenda a ligação entre o Transparência Brasil, "
         "as metas 16.6 e 16.10 da ONU, a transparência fiscal e o acesso à informação. "

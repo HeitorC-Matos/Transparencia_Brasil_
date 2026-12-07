@@ -2,7 +2,7 @@
 
 ## Resultado consolidado
 
-A bateria automatizada executada sobre esta versão do código apresentou **259 testes aprovados, nenhuma falha e oito avisos de depreciação**. Comando:
+A bateria automatizada executada sobre esta versão do código apresentou **291 testes aprovados, nenhuma falha e dez avisos de depreciação**. Comando:
 
 ```powershell
 python -m pytest -q
@@ -85,3 +85,32 @@ Na avaliação final, o autor informou que **executou o código completo e testo
 ## Integração do ODS 16 e Governança no Assistente IA
 
 Nesta etapa foram acrescentados testes em `tests/test_ods16_interativo.py`. A versão atual apresentou **259 testes aprovados, oito avisos e nenhuma falha**. Os testes verificam: detecção de perguntas institucionais, preservação das consultas fiscais, leitura real do documento da ONU coletado com Beautiful Soup, extração das metas 16.6 e 16.10, contrato HTTP do tipo `ods16`, retorno factual sem Qwen, simulação controlada da geração, falha da GPU sem perda das fontes, resposta 503 quando a fonte não está disponível e existência da nova categoria da interface. O teste de geração é simulado; não demonstra inferência nova com a GPU do usuário. A evidência passa a ser a funcionalidade interativa, não um documento avulso.
+
+
+## Consolidação das melhorias solicitadas pelo avaliador — 02/12/2026
+
+Foi aplicada uma revisão **visual e documental**, mantendo o processamento fiscal e os contratos FastAPI. Os gráficos fiscais das páginas ativas utilizam Plotly com título específico, eixo monetário explicitamente identificado como **Despesa liquidada (R$ nominais)**, eixos percentuais separados e séries históricas com exercício indicado. O novo módulo `utils/graficos_fiscais.py` é apenas uma camada de apresentação: não altera subtotais, rankings, cobertura ou origem dos dados. A página ilustrativa histórica também recebeu rótulo explícito de **valor ilustrativo**.
+
+A fundamentação do ODS 16 passou a apresentar **uma ação verificável**: selecionar um recorte, comparar UFs, consultar a URL de origem do Siconfi e formular um pedido de esclarecimento ou uma pauta jornalística. Não se infere irregularidade nem qualidade de políticas públicas com base apenas nos montantes.
+
+Foram sincronizados `APRESENTACAO_DA_SOLUCAO.md`, `.docx` e `.pdf`: o título não indica mais **Tarefa 4** e o quadro de testes cita **259**. O número **243** encontrado neste relatório em etapa anterior é **histórico** da reorganização, não a contagem da versão consolidada.
+
+**Testes repetidos após as alterações:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q` no ambiente desta revisão; **259 aprovados, 8 avisos de depreciação, nenhuma falha**. Foram reforçadas as asserções de títulos/unidades dos gráficos e da presença do caso de uso concreto no contexto do ODS 16, sem aumentar a contagem de casos existentes. A execução foi realizada sem carregar os pesos do Qwen; os testes automatizados usam simulação para os casos de geração. A interface Streamlit em navegador e a inferência efetiva no hardware do autor não foram reexecutadas nesta rodada.
+
+**Evidência ainda pendente por decisão de ordem de trabalho:** fotografias reais do dashboard em funcionamento e de uma resposta real do Qwen, a serem incluídas posteriormente no README e no PDF. Não foram inseridas imagens ilustrativas como substitutas de execução.
+
+
+## Nova integração IBGE e rankings CLP — 05/12/2026
+
+A bateria completa executada após a integração resultou em **273 aprovados, dez avisos e zero falhas**, comando `python -m pytest -q`. Os **quatorze novos testes** em `tests/test_indicadores_externos.py` cobrem 135 registros populacionais, 270 classificações CLP, unicidade de posições, fonte, valores conhecidos, cálculo per capita, exclusão de UF fiscalmente incompleta e respostas HTTP/Pydantic dos endpoints.
+
+Não foram carregados os pesos do Qwen e não houve uma abertura visual real do Streamlit nesta execução; as capturas de tela permanecem para a etapa final. Os números históricos 221/240/243/259 registrados nas seções anteriores referem-se a execuções de versões anteriores, e não a falhas da versão atual.
+
+
+## Consolidação do critério 2.4 — Arquivos e exportações — 05/12/2026
+
+A página antes denominada **API FastAPI** foi reunida com importação e exportação sob o título **Arquivos e exportações**, imediatamente depois de **Dados oficiais** no menu Streamlit. A aba FastAPI preserva os recursos antigos de consulta e cadastro demonstrativo, enquanto as novas abas permitem (i) importar CSV temporariamente e conferir estrutura, colunas, campos vazios e duplicidades, (ii) exportar registros oficiais filtrados do Siconfi, despesas por habitante com população IBGE e rankings publicados pelo CLP, sem reclassificação. O arquivo enviado não é persistido e não modifica as bases fiscais. A página histórica `pages/3_Arquivos.py` permanece apenas no código, fora da navegação. A ausência de API não bloqueia o upload local.
+
+O módulo `utils/arquivos_exportacoes.py` estabelece 5 MB e até 50 mil linhas/80 colunas para CSV UTF-8, verifica formatos inválidos, trata importação temporária e prepara downloads UTF-8 com neutralização de entradas iniciadas como fórmulas em planilhas. A API mantém sua documentação OpenAPI em `/docs` e os mesmos contratos/rotas. **O item 2.3 (cache e estado de sessão) não foi alterado**.
+
+**Testes:** `python -m pytest -q` executado em 05/12/2026: **291 aprovados, dez avisos e nenhuma falha**, incluindo **18 testes novos** em `tests/test_arquivos_exportacoes.py`. Os testes verificam importação, limites, codificação, conteúdo de exportações, preservação de posições do CLP e navegação. O painel Streamlit não foi aberto visualmente neste ambiente; a validação em navegador local continua recomendada. Não houve carregamento dos pesos do Qwen nem inferência real nesta execução.

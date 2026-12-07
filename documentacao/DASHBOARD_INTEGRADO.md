@@ -13,7 +13,7 @@ O dashboard da página **Gastos públicos** integra coleta, tratamento, explora�
 | Preparação | Normalização, validação do RREO, exclusão de duplicidades, corpus textual | `services/siconfi.py`, `services/consulta_oficial.py`, `preparar_llm.py` |
 | Análise | Recortes por ano, UF e função; rankings e séries históricas | `utils/estatisticas_oficiais.py` e `utils/dashboard_final.py` |
 | Inteligência artificial | Síntese fiscal, resumos documentais e consulta em linguagem natural | Qwen3-4B-Instruct-2507 via FastAPI, acionado pelo usuário |
-| Apresentação | Gráficos, indicadores, fontes, tabelas e exportação | `pages/4_Estatisticas.py`, `utils/dashboard_ui.py` e `utils/estatisticas_ui.py` |
+| Apresentação | Gráficos Plotly com título e eixo rotulado, indicadores, fontes, tabelas e exportação | `pages/4_Estatisticas.py`, `utils/dashboard_ui.py`, `utils/estatisticas_ui.py` e `utils/graficos_fiscais.py` |
 
 **Não há mistura de bases:** `data/amostra_dados.csv` é apenas ilustrativo e não aparece no dashboard. A página ilustrativa antiga foi retirada do menu, mas seu código e seus testes permanecem. O novo dashboard **Gastos públicos** usa exclusivamente os registros oficiais recebidos pelos endpoints `GET /dados-oficiais` e `GET /dados-oficiais/status`. O catálogo documental vem de `GET /ia/documentos`.
 
@@ -28,7 +28,7 @@ A página **App** apresenta a finalidade do projeto, o ODS 16, o ciclo de Ciênc
 O usuário seleciona UFs (uma, várias ou todas), ano e funções. A página apresenta:
 
 - Subtotal das **funções selecionadas**, nunca apresentado como despesa total estadual; apenas UFs com todas as funções selecionadas são somadas.
-- Gráfico comparativo por função, ranking das dez maiores UFs do recorte e evolução histórica nominal.
+- Gráficos Plotly com título específico: comparativo por função, ranking das dez maiores UFs do recorte e evolução histórica nominal; eixos de valores com unidade **Despesa liquidada (R$ nominais)**.
 - Cobertura (registros presentes/esperados), indicação explícita de lacunas, tabela e exportação CSV com URLs de origem.
 - Botão **Explicar os gráficos selecionados com Qwen**, que produz explicação contextualizada dos mesmos filtros.
 - Aba **Análises detalhadas** com as seis visualizações anteriores, usando os mesmos filtros de UF, ano e funções; aba **Insights com Qwen** com seleção do formato, estratégia de prompt e perguntas em linguagem natural.
@@ -41,7 +41,7 @@ No novo dashboard, o **prompt Estruturado** é a seleção inicial da interface,
 
 ## Escopo e limitações
 
-Os dados fiscais representam **despesas liquidadas até o 6º bimestre**, RREO Anexo 02, em valores nominais, excluídas as intraorçamentárias. Não incluem despesas municipais, todas as funções de governo nem valores deflacionados. O dashboard não apresenta despesa por habitante porque não existe série populacional IBGE integrada à base oficial. A participação percentual quando mostrada em Gastos públicos se refere somente à soma das três funções, não ao orçamento total.
+Os dados fiscais representam **despesas liquidadas até o 6º bimestre**, RREO Anexo 02, em valores nominais, excluídas as intraorçamentárias. Não incluem despesas municipais, todas as funções de governo nem valores deflacionados. A aba **Por habitante e rankings** apresenta despesa nominal e por habitante com dados populacionais IBGE, e as posições e notas de Educação e Segurança publicadas pelo CLP. Saúde exibe justificativa de indisponibilidade, sem ranking artificial. A participação percentual quando mostrada em Gastos públicos se refere somente à soma das três funções, não ao orçamento total.
 
 As declarações não foram auditadas independentemente por esta aplicação. Mais despesa não significa melhor gestão ou resultados sociais. Resumos do Qwen podem incluir afirmações imprecisas; o usuário deve conferir as fontes e evidências exibidas.
 
@@ -73,9 +73,16 @@ Execute os testes automatizados:
 
 **Validação manual informada pelo autor:** o autor executou a aplicação completa em seu computador, verificou a navegação e os recursos integrados, incluindo o Qwen local, e relatou **não ter encontrado problemas**. A verificação manual foi realizada no ambiente real de uso; não é uma avaliação formal com terceiros. Para reproduzir os testes, recomenda-se: (1) abrir **Gastos públicos** com GO, BA e SP/2025/Educação; (2) conferir os gráficos e subtotais na base oficial; (3) solicitar a explicação com Qwen; (4) resumir um documento coletado; (5) consultar uma despesa com pergunta livre e verificar os valores do Python.
 
-A bateria automatizada de **243 testes aprovados, oito avisos e nenhuma falha** verifica dados, API e a renderização simulada, **sem carregar os pesos do Qwen**. O experimento real de prompts e a validação manual relatada pelo autor constituem evidências distintas dessa bateria.
+A bateria automatizada de **273 testes aprovados, dez avisos e nenhuma falha**, na bateria repetida após esta revisão visual verifica dados, API e a renderização simulada, **sem carregar os pesos do Qwen**. O experimento real de prompts e a validação manual relatada pelo autor constituem evidências distintas dessa bateria.
 
 
 ## Demonstração de governança e ODS 16
 
 Para evidenciar o uso conjunto de dados da API e de coleta por web scraping, pode-se selecionar as despesas de Educação de 2025 em **Gastos públicos** e solicitar ao Qwen uma explicação dos valores calculados. Depois, em **Assistente IA → Documentos coletados**, seleciona-se o texto institucional sobre o **ODS 16** e solicita-se um resumo com fonte identificada. A demonstração relaciona a consulta pública e a explicação em linguagem acessível às metas **16.6** (instituições responsáveis e transparentes) e **16.10** (acesso à informação), no componente **Governança** do ESG. Os dados disponíveis não sustentam uma nota de ESG, uma avaliação de eficiência ou uma relação causal com resultados sociais.
+
+
+## Ação concreta apoiada pelo painel e capturas pendentes
+
+O usuário pode selecionar Educação/2025, comparar UFs, identificar diferenças, abrir a fonte original e solicitar informações complementares ao ente responsável. Um jornalista pode usar o mesmo percurso para construir pauta documentada. Trata-se de orientação para **verificação e pergunta pública**, não diagnóstico automático de boa gestão ou irregularidade. Este é o vínculo prático com as metas 16.6 e 16.10 do ODS 16.
+
+As capturas autênticas de funcionamento do dashboard e de uma resposta do Qwen serão acrescentadas na última etapa. Não foram fabricadas nesta atualização. Os gráficos monetários recebem **R$ nominais** no eixo e as participações, **% das três funções**. A dependência adicional de apresentação é `plotly`, listada em `requirements.txt`.

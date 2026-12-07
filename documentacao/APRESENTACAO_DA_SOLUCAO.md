@@ -1,12 +1,12 @@
 # Transparência Brasil
-## Tarefa 4 — Apresentação e argumentação da solução final
+## Apresentação e defesa da solução final
 
 Novembro de 2026
 
 
 # APRESENTAÇÃO
 
-Nesta tarefa, apresento a versão final do Transparência Brasil e explico como as partes do projeto se relacionam com o problema que escolhi no início do trabalho. A proposta surgiu da dificuldade que muitas pessoas têm para encontrar, comparar e entender dados sobre despesas públicas. Por isso, desenvolvi uma aplicação que reúne informações fiscais, organiza esses valores em gráficos e utiliza inteligência artificial para ajudar na leitura dos resultados.
+Nesta apresentação, apresento a versão final do Transparência Brasil e explico como as partes do projeto se relacionam com o problema que escolhi no início do trabalho. A proposta surgiu da dificuldade que muitas pessoas têm para encontrar, comparar e entender dados sobre despesas públicas. Por isso, desenvolvi uma aplicação que reúne informações fiscais, organiza esses valores em gráficos e utiliza inteligência artificial para ajudar na leitura dos resultados.
 
 A apresentação foi organizada seguindo o ciclo de Ciência de Dados: definição do problema, coleta, preparação, análise, uso do modelo de IA e disponibilização dos resultados. Também explico a relação com o ODS 16 e a governança ESG, mostro o que foi testado e registro os principais limites da solução.
 
@@ -67,7 +67,7 @@ Os documentos textuais também passam por organização e identificação das fo
 
 ## 2.4 Análise estatística e visualização
 
-Com os dados organizados, a aplicação calcula valores e indicadores em Python. O dashboard apresenta gráficos de barras, rankings de UFs, evolução histórica, comparações diretas, perfis estaduais e estatísticas descritivas. Os filtros permitem escolher uma ou várias UFs, exercícios e funções de governo.
+Com os dados organizados, a aplicação calcula valores e indicadores em Python. O dashboard apresenta gráficos interativos Plotly com **título, exercícios e eixos rotulados**, sempre identificando a unidade monetária como **despesa liquidada em R$ nominais**. Os gráficos de composição apresentam porcentagens **das três funções** (não do orçamento completo). Também há rankings de UFs, evolução histórica, comparações diretas, perfis estaduais e estatísticas descritivas. Os filtros permitem escolher uma ou várias UFs, exercícios e funções de governo.
 
 As diferenças absolutas e percentuais, somas, médias e demais cálculos são realizados antes da geração de texto pela IA. No painel, o total apresentado para uma UF corresponde ao conjunto de funções selecionadas. Quando as três funções estão marcadas, trata-se do subtotal de Educação, Saúde e Segurança Pública, e não de todo o orçamento estadual.
 
@@ -89,7 +89,7 @@ Esse experimento mostrou que instruções mais detalhadas nem sempre geram respo
 
 A aplicação foi organizada em duas partes: o Streamlit apresenta a interface e recebe as escolhas do usuário, enquanto a FastAPI disponibiliza os serviços e as consultas. O modelo Qwen funciona localmente no computador utilizado para os testes, sem depender de uma API comercial para gerar o texto.
 
-A página App explica a proposta. Gastos públicos reúne gráficos, indicadores, análises e insights com Qwen. Dados oficiais permite consultar os registros e suas fontes. Conteúdo da Web apresenta os documentos coletados. Assistente IA recebe perguntas sobre despesas, produz resumos documentais e permite processar textos livres. A página API FastAPI apresenta os serviços disponíveis.
+A página App explica a proposta. Logo abaixo dela, a página ODS 16 e transparência apresenta as metas 16.6 e 16.10, traz exemplos de uso para cidadãos e jornalistas e funciona sem IA. Gastos públicos reúne gráficos, indicadores, análises e insights com Qwen. Dados oficiais permite consultar os registros e suas fontes. Conteúdo da Web apresenta os documentos coletados. Assistente IA recebe perguntas sobre despesas, produz resumos documentais e permite processar textos livres. A página API FastAPI apresenta os serviços disponíveis.
 
 
 # 3 DEMONSTRAÇÃO DO DASHBOARD FINAL
@@ -109,6 +109,8 @@ A navegação foi simplificada para que as informações não apareçam repetida
 
 Esses exemplos mostram as funcionalidades disponíveis, não resultados numéricos fabricados para a apresentação. Os valores concretos são recuperados da base do Siconfi quando o usuário executa a consulta.
 
+As capturas reais do dashboard e da resposta do Qwen serão incorporadas numa etapa posterior, após execução local da aplicação. Não há imagem simulada apresentada como evidência de funcionamento nesta versão do documento.
+
 O dashboard permite explorar os dados sem exigir que o usuário escreva código ou consulte diretamente a documentação de uma API. Para mim, esse é um dos principais ganhos do projeto: colocar a informação oficial e sua explicação no mesmo ambiente.
 
 
@@ -118,6 +120,8 @@ O Transparência Brasil está relacionado principalmente ao ODS 16 — Paz, Just
 
 Na abordagem ESG, a contribuição mais direta é para o componente G, de Governança. Ao reunir fontes oficiais, registrar a metodologia e permitir que os resultados sejam conferidos, o sistema apoia a transparência e o controle social. As despesas com Saúde e Educação também tratam de áreas importantes para a sociedade, mas o projeto não mede, por si só, o impacto social dessas políticas.
 
+**Exemplo de decisão apoiada pelo painel.** Uma jornalista pode selecionar Educação/2025 e comparar as despesas liquidadas de diferentes UFs. Se encontrar diferença ou mudança nominal relevante, poderá abrir a URL do registro original no Siconfi, conferir o demonstrativo e formular um pedido de esclarecimento ao órgão competente, ou preparar uma pauta jornalística com indicação da fonte. Um cidadão pode seguir o mesmo percurso para subsidiar um pedido de acesso à informação ou um questionamento público. O painel **apoia a escolha do que investigar e quais dados consultar**, mas não prova, por si só, irregularidade, desperdício, causalidade ou qualidade de serviços. Esse uso prático se conecta à transparência institucional da meta 16.6 e ao acesso público à informação da meta 16.10.
+
 O componente ambiental do ESG não foi mensurado nesta versão. Também não seria correto concluir que um estado tem boa governança apenas porque declarou valores maiores em determinada função. O dashboard permite acompanhar e questionar informações; a avaliação dos resultados das políticas públicas exige outros dados e métodos.
 
 
@@ -125,7 +129,7 @@ O componente ambiental do ESG não foi mensurado nesta versão. Também não ser
 
 Escolhi trabalhar com dados oficiais porque a proposta depende de valores que possam ser rastreados até uma fonte pública. A coleta automatizada facilita a repetição do processo e reduz o trabalho de preencher tabelas manualmente. O tratamento e a validação dos registros ajudam a organizar um conjunto grande de informações antes da comparação.
 
-Os gráficos são importantes porque permitem perceber rapidamente diferenças que seriam mais difíceis de observar em listas extensas. A inteligência artificial complementa essa análise ao transformar os resultados e documentos técnicos em explicações mais acessíveis. Ela não substitui a base oficial nem a interpretação crítica do usuário.
+Os gráficos são importantes porque permitem perceber rapidamente diferenças que seriam mais difíceis de observar em listas extensas. Para evitar leituras equivocadas, cada visualização identifica o tipo de indicador, o exercício e a unidade (R$ nominais ou participação percentual), sem misturar valores financeiros com porcentagens. A inteligência artificial complementa essa análise ao transformar os resultados e documentos técnicos em explicações mais acessíveis. Ela não substitui a base oficial nem a interpretação crítica do usuário.
 
 A escolha do Qwen local também permitiu explorar a utilização de LLMs sem depender de cobranças por requisição de uma API externa. Como o modelo roda no computador de testes, é necessário considerar o tempo de processamento e os limites da GPU. Por isso, a geração é realizada quando o usuário solicita, e os gráficos continuam disponíveis mesmo quando a IA não está sendo utilizada.
 
@@ -135,7 +139,7 @@ A escolha do Qwen local também permitiu explorar a utilização de LLMs sem dep
 
 ## 6.1 Testes automatizados
 
-A versão final do código foi submetida a uma bateria de testes automatizados em Python. O resultado foi de 259 testes aprovados, nenhuma falha e oito avisos de depreciação. As verificações abrangem coleta e organização de dados, cálculos estatísticos, contratos da FastAPI, validações, mensagens de erro, integração entre páginas e regras de funcionamento das funcionalidades de IA.
+A versão final do código foi submetida a uma bateria de testes automatizados em Python. O resultado foi de 273 testes aprovados, nenhuma falha e dez avisos de depreciação. As verificações abrangem coleta e organização de dados, cálculos estatísticos, contratos da FastAPI, validações, mensagens de erro, integração entre páginas e regras de funcionamento das funcionalidades de IA.
 
 Os testes automatizados utilizam respostas simuladas em alguns cenários que envolvem o Qwen, porque carregar o modelo em cada teste seria desnecessário e aumentaria o consumo de recursos. Por isso, esses testes comprovam o funcionamento das regras e integrações previstas, mas não substituem a utilização efetiva da aplicação no computador.
 
@@ -166,7 +170,7 @@ Os testes indicam que a aplicação atende às operações verificadas, mas isso
 
 O principal resultado foi reunir, em uma única aplicação, uma base fiscal com 27 UFs, análises interativas e uma ferramenta local de inteligência artificial. O usuário pode partir de uma pergunta simples, consultar um gráfico e obter uma explicação sem precisar interpretar diretamente arquivos fiscais ou escrever comandos de programação.
 
-A versão apresentada ainda possui limites. O recorte fiscal abrange três funções de governo e utiliza valores nominais de despesas liquidadas. A participação percentual corresponde ao subtotal das funções selecionadas, e não ao orçamento completo. A base oficial não inclui, nesta etapa, a série populacional necessária para calcular despesas por habitante.
+A versão apresentada ainda possui limites. O recorte fiscal abrange três funções de governo e utiliza valores nominais de despesas liquidadas. A participação percentual corresponde ao subtotal das funções selecionadas, e não ao orçamento completo. A nova aba **Por habitante e rankings** integra dados populacionais IBGE, calcula despesa nominal por habitante e exibe posições e pontuações CLP de Educação e Segurança. Saúde tem justificativa metodológica, sem ranking.
 
 O projeto não mede a eficiência dos governos, não atribui resultados sociais aos valores declarados e não verifica independentemente cada informação do Siconfi. Além disso, a qualidade das respostas de IA precisa ser observada caso a caso. Esses limites não impedem o uso do dashboard para consulta e comparação, mas ajudam a definir corretamente o que a aplicação pode afirmar.
 
@@ -175,9 +179,14 @@ O projeto não mede a eficiência dos governos, não atribui resultados sociais 
 
 Com o Transparência Brasil, procurei resolver um problema prático: tornar mais simples a consulta a informações públicas que normalmente aparecem em demonstrativos técnicos. Para isso, apliquei etapas de Ciência de Dados desde a coleta até a apresentação, aproveitando a API do Siconfi, a coleta de documentos pela Web, a análise em Python e o modelo Qwen para sumarização e explicações.
 
-O resultado final combina dados oficiais, gráficos e linguagem natural. A relação com o ODS 16 e com a governança ESG está na possibilidade de ampliar o acesso às informações e apoiar o acompanhamento das despesas públicas. Os testes automatizados e a utilização manual da aplicação indicaram funcionamento adequado no ambiente verificado. Considero que a solução atende ao objetivo principal do projeto, mantendo claras as fontes utilizadas e os limites das análises.
+O resultado final combina dados oficiais, gráficos com unidades explícitas e linguagem natural. A relação com o ODS 16 e com a governança ESG está no uso concreto de um dado conferível para iniciar o controle social: identificar diferenças, consultar o demonstrativo de origem e solicitar esclarecimentos ou produzir uma pauta baseada em fontes públicas. Os testes automatizados e a utilização manual da aplicação indicaram funcionamento adequado no ambiente verificado. Considero que a solução atende ao objetivo principal do projeto, mantendo claras as fontes utilizadas e os limites das análises.
 
 
 ## ODS 16 e Governança na aplicação
 
-Em vez de manter um documento separado de evidência, a aplicação passou a ter a categoria **Assistente IA → ODS 16 e Governança**. A mesma consulta também funciona em **Perguntar aos dados**. O sistema consulta a fonte da ONU Brasil coletada por Beautiful Soup, recupera as metas 16.6 e 16.10 e combina esse conteúdo com a descrição real do Transparência Brasil para fornecer ao Qwen um contexto verificável. A resposta mostra as fontes e deixa claro que facilitar a transparência não é o mesmo que medir o cumprimento de uma meta dos ODS. A geração efetiva da nova função deve ser conferida na instalação com o modelo local.
+A aplicação possui uma página **ODS 16 e transparência**, posicionada logo depois de **App**, para explicar as metas e o uso prático do painel em uma leitura rápida. Ela não depende do modelo. Para aprofundar o assunto com perguntas, permanece a categoria **Assistente IA → ODS 16 e Governança**. A mesma consulta também funciona em **Perguntar aos dados**. O sistema consulta a fonte da ONU Brasil coletada por Beautiful Soup, recupera as metas 16.6 e 16.10 e combina esse conteúdo com a descrição real do Transparência Brasil para fornecer ao Qwen um contexto verificável. A resposta mostra as fontes e deixa claro que facilitar a transparência não é o mesmo que medir o cumprimento de uma meta dos ODS. A geração efetiva da nova função deve ser conferida na instalação com o modelo local.
+
+
+# REGISTRO DE EVIDÊNCIAS VISUAIS — ETAPA PENDENTE
+
+**As imagens não foram incluídas nesta atualização, conforme a ordem escolhida para a revisão.** Na última etapa, capturar diretamente no ambiente local: (1) a página Gastos públicos, com filtros e gráficos titulados e seus eixos em R$ nominais; (2) a resposta real do Qwen, com identificação do recorte, fontes e aviso de IA. Registrar o exercício, as UFs e a função usados, além da data da captura. A fotografia de uma execução real é evidência distinta dos testes automatizados. Não substituir esses registros por imagens ilustrativas.

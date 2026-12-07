@@ -24,4 +24,4 @@ Para repetir as verificações, consulte o `README.md` e `documentacao/GUIA_LLM_
 
 ## Estado de validação na versão final
 
-A versão consolidada passou por **259 testes automatizados**, sem falhas. Além dos registros anteriores de inferência real, o autor relatou ter testado a **aplicação completa** em seu computador sem encontrar problemas. O experimento de prompts está documentado com tempos reais de **54.426 ms, 16.244 ms e 21.392 ms**, registrados no JSON do projeto. São medições pontuais no mesmo modelo, não um benchmark comparativo entre arquiteturas.
+A versão consolidada após IBGE/CLP passou por **273 testes automatizados**, sem falhas. Além dos registros anteriores de inferência real, o autor relatou ter testado a **aplicação completa** em seu computador sem encontrar problemas. O experimento de prompts está documentado com tempos reais de **54.426 ms, 16.244 ms e 21.392 ms**, registrados no JSON do projeto. São medições pontuais no mesmo modelo, não um benchmark comparativo entre arquiteturas.

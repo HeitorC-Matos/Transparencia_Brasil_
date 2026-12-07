@@ -49,7 +49,7 @@ A engenharia de prompts foi avaliada com as versões **Básico**, **Estruturado*
 
 - O dashboard soma as despesas das funções selecionadas para cada UF e exercício; esse subtotal **não corresponde ao total de todas as funções governamentais**.
 - As porcentagens mostram a participação de cada função **no subtotal das três funções**, não no orçamento inteiro.
-- Ainda não foi integrada uma série oficial de população do IBGE; **não há despesa por habitante na base atual**.
+- A aplicação integra 135 registros de população do IBGE (2021–2025), permitindo calcular despesas nominais por habitante. Também integra 270 classificações do CLP (Educação e Segurança Pública, posição e pontuação). Saúde não recebe ranking. As séries estão documentadas em `POPULACAO_IBGE_E_RANKINGS_CLP.md`.
 - Os valores são nominais, sem atualização pelo IPCA.
 - A conferência da estrutura não substitui o confronto amostral dos números com o demonstrativo original.
 - Os dados ilustrativos de 2025 continuam no repositório para histórico e testes, mas não são utilizados no dashboard oficial.

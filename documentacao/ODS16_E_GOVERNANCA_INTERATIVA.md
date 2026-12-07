@@ -1,6 +1,8 @@
-# ODS 16 e Governança — função interativa do Assistente IA
+# ODS 16 e Transparência — página explicativa e perguntas ao assistente
 
-O Transparência Brasil possui uma função de explicação do **ODS 16** dentro do próprio aplicativo. A implementação integra a **mesma rota** `POST /ia/perguntar_dados` em dois pontos da interface: **Perguntar aos dados** e a categoria própria **ODS 16 e Governança**.
+O menu do Transparência Brasil apresenta a página **ODS 16 e transparência** logo abaixo de **App**. Ela foi escrita para leitura rápida, com explicações das metas **16.6** e **16.10**, um exemplo de uso para **cidadãos** e outro para **jornalistas**, além dos limites do painel. O conteúdo principal não depende do Qwen nem da FastAPI. O código dessa página está em `pages/9_ODS16_Transparencia_Publica.py`.
+
+O Transparência Brasil também possui uma função de explicação do **ODS 16** dentro do próprio Assistente IA. A implementação integra a **mesma rota** `POST /ia/perguntar_dados` em dois pontos da interface: **Perguntar aos dados** e a categoria própria **ODS 16 e Governança**.
 
 ## Problema que a função resolve
 
@@ -17,6 +19,8 @@ Antes, o usuário conseguia resumir a página da ONU sobre o ODS 16, mas o model
 
 ## Teste no aplicativo
 
+Primeiro, abra **ODS 16 e transparência** (segunda opção do menu). Alterne entre **Sou cidadão** e **Sou jornalista** e use os links para navegar ao dashboard e ao assistente. O texto explicativo deve aparecer mesmo que a API esteja desligada.
+
 Com a FastAPI e o Streamlit iniciados, experimente as perguntas abaixo nas duas entradas:
 
 - Como o Transparência Brasil está relacionado ao ODS 16?
@@ -31,3 +35,8 @@ Depois pergunte **“Quanto Goiás gastou com Saúde em 2024?”** em Perguntar 
 A meta **16.6** trata de instituições eficazes, responsáveis e transparentes. A **16.10** aborda o acesso público à informação. O projeto oferece acesso interativo a despesas liquidadas de três funções do RREO para as 27 UFs e explicações acessíveis. Isso pode apoiar transparência e controle social, relacionados à dimensão Governança (G) do ESG. A aplicação **não calcula indicadores de impacto ESG, não comprova cumprimento do ODS e não avalia eficiência ou desempenho dos governos**.
 
 Fonte original coletada: https://brasil.un.org/pt-br/sdgs/16; descrição do projeto: `README.md` e `data/ods16/contexto_projeto.json`.
+
+
+## Qual ação concreta o usuário pode realizar?
+
+Uma pessoa pode selecionar a função Educação e o exercício 2025, comparar os estados ou analisar a evolução nominal de uma UF, identificar uma variação que justifique mais perguntas e abrir o link original do Siconfi. A partir disso, pode solicitar ao órgão público as justificativas, a execução detalhada ou a documentação associada ao gasto; um jornalista pode formular uma pauta conferível. A decisão apoiada pelo projeto é **o que comparar, o que conferir e o que perguntar**, e não decretar se um estado é eficiente, ineficiente ou irregular. A possibilidade de consultar a fonte e produzir um questionamento informado se relaciona às metas 16.6 e 16.10.

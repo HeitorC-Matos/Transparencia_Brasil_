@@ -4,6 +4,7 @@ from __future__ import annotations
 import streamlit as st
 
 from services.siconfi import FUNCOES_CODIGO, UF_IBGE
+from utils.graficos_fiscais import barras_valores, historico_valores
 from utils.api_client import (
     APIIndisponivel, consultar_dados_oficiais, consultar_regioes_oficiais, consultar_serie_oficial,
     consultar_status_dados_oficiais, processar_texto_ia,
@@ -74,7 +75,11 @@ if selecionado.empty:
 selecionado = selecionado.sort_values("valor_reais", ascending=False)
 st.metric("Governos com dados para a seleção", len(selecionado))
 st.subheader("Comparação nominal — despesas liquidadas acumuladas")
-st.bar_chart(selecionado.set_index("uf")[["valor_reais"]])
+st.plotly_chart(
+    barras_valores(selecionado, categoria="uf", rotulo_categoria="Unidade da Federação",
+                  titulo=f"{funcao} — {ano} (R$ nominais)", horizontal=True, altura=620),
+    use_container_width=True,
+)
 st.caption("Valores nominais em reais, não corrigidos pela inflação; diferenças não demonstram eficiência ou qualidade do gasto.")
 st.subheader("Registros e fontes")
 st.dataframe(
@@ -97,7 +102,11 @@ try:
         validos = resumo_regional.loc[resumo_regional["situacao"].eq("completo")].copy()
         if not validos.empty:
             validos["valor_reais"] = pd.to_numeric(validos["valor_reais"])
-            st.bar_chart(validos.set_index("regiao")[["valor_reais"]])
+            st.plotly_chart(
+                barras_valores(validos, categoria="regiao", rotulo_categoria="Grande região",
+                              titulo=f"{funcao} por região — {ano} (R$ nominais)", horizontal=True),
+                use_container_width=True,
+            )
         else:
             st.info("Nenhuma região possui cobertura completa neste ano/função.")
         st.dataframe(resumo_regional, use_container_width=True, hide_index=True)
@@ -114,7 +123,11 @@ try:
         import pandas as pd
         df_serie = pd.DataFrame(serie["dados"])
         df_serie["valor_reais"] = pd.to_numeric(df_serie["valor_reais"])
-        st.line_chart(df_serie.set_index("ano")[["valor_reais"]])
+        st.plotly_chart(
+            historico_valores(df_serie, serie=None,
+                             titulo=f"Evolução de {funcao} em {uf_serie} (R$ nominais)"),
+            use_container_width=True,
+        )
         st.dataframe(df_serie, use_container_width=True, hide_index=True)
         st.caption("Variação apenas para anos consecutivos; valores nominais, sem deflator.")
     else:

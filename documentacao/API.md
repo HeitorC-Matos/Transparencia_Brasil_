@@ -38,7 +38,7 @@ curl -X POST "http://127.0.0.1:8000/despesas" \
   -d '{"sigla":"GO","ano":2025,"funcao":"Educação","valor_despesa":1500.75,"populacao":7350000}'
 ```
 
-O mesmo corpo pode ser enviado pelo formulário Streamlit na página **API FastAPI**. A FastAPI verifica tipos, UFs permitidas, funções, valores finitos positivos/não negativos e retorna HTTP 201, `id_registro`, `origem=manual` e data. Campos inválidos geram 422. Os dados são persistidos em `data/registros_manuais.csv` por gravação segura. O arquivo original `data/amostra_dados.csv` nunca é sobrescrito.
+O mesmo corpo pode ser enviado pelo formulário Streamlit na aba **API FastAPI** da página **Arquivos e exportações**. A FastAPI verifica tipos, UFs permitidas, funções, valores finitos positivos/não negativos e retorna HTTP 201, `id_registro`, `origem=manual` e data. Campos inválidos geram 422. Os dados são persistidos em `data/registros_manuais.csv` por gravação segura. O arquivo original `data/amostra_dados.csv` nunca é sobrescrito.
 
 ## Falhas e fallback
 
@@ -59,7 +59,7 @@ As rotas de consulta, estatísticas e cadastro permanecem disponíveis. Foram ac
 
 O corpo e a resposta estão descritos em [Guia de integração local](GUIA_LLM_LOCAL.md). Os contratos Pydantic são declarados nos argumentos `response_model` e agora abrangem todas as rotas. A validação também rejeita saídas vazias ou campos de tipo incorreto; o tratamento das exceções já distingue entradas inválidas, indisponibilidade, modelo ocupado, falhas internas e timeout, com códigos HTTP e identificadores de requisição. A API não baixa os pesos automaticamente. O primeiro uso realiza o carregamento a partir do disco, e somente uma geração por vez é permitida para preservar a memória da GPU.
 
-**Comprovação:** 259 testes automatizados passaram na versão atual consolidada. O script HTTP `scripts/verificar_erros_http.py` confirmou respostas 200, 422 e 404 com identificador de requisição, sem carregar o modelo. **A geração real do Qwen foi confirmada separadamente pelo usuário** em uma RTX 4060, tanto pela FastAPI quanto pelo Streamlit. Cenários excepcionais são exercitados nos testes com inferência simulada, sem provocar esgotamento real de VRAM.
+**Comprovação:** 291 testes automatizados passaram na versão consolidada com Arquivos e exportações; o registro de 273 corresponde à integração anterior do IBGE/CLP. Adicionados os endpoints `GET /indicadores-externos/populacao` e `GET /indicadores-externos/rankings` para as séries IBGE e as classificações CLP, com modelos Pydantic de resposta. O script HTTP `scripts/verificar_erros_http.py` confirmou respostas 200, 422 e 404 com identificador de requisição, sem carregar o modelo. **A geração real do Qwen foi confirmada separadamente pelo usuário** em uma RTX 4060, tanto pela FastAPI quanto pelo Streamlit. Cenários excepcionais são exercitados nos testes com inferência simulada, sem provocar esgotamento real de VRAM.
 
 
 ## Contratos e validação dos dados de entrada e saída
@@ -112,3 +112,12 @@ Consulte [`PERGUNTAS_DADOS_OFICIAIS.md`](PERGUNTAS_DADOS_OFICIAIS.md) para exemp
 ### ODS 16 e Governança
 
 `POST /ia/perguntar_dados` agora também reconhece perguntas sobre ODS 16, as metas 16.6/16.10, Governança ESG e o Transparência Brasil. O corpo mantém os campos `pergunta`, `ano_referencia`, `usar_qwen` e `max_novos_tokens`. Nesse caso o campo `tipo` da resposta será `ods16`, `dados` será uma lista vazia e `fontes` terá o documento da ONU e a documentação local. As consultas fiscais mantêm os tipos e cálculos anteriores. O limite padrão para o Qwen continua em 384 tokens.
+
+
+## Consulta aos indicadores IBGE e CLP — 05/12/2026
+
+- `GET /indicadores-externos/populacao?ano=2025`: 27 registros do IBGE no exercício, validados com `RespostaPopulacao`/`PopulacaoUF` (ou 135 registros se nenhum ano for informado).
+- `GET /indicadores-externos/rankings?edicao=2025&area=Educação`: 27 posições e pontuações publicadas pelo CLP, validadas com `RespostaCLP`/`PosicaoCLP`. Aceita também `Segurança Pública`.
+- Não existe endpoint com pilar Saúde; `area=Saúde` é rejeitado com **HTTP 422**. O aviso metodológico é apresentado no Streamlit.
+
+Ambos utilizam **snapshots locais rastreáveis**; a conferência estrutural impede publicar séries incompletas. A FastAPI não recalcula posições do CLP e não aplica correção monetária. Mais detalhes em `POPULACAO_IBGE_E_RANKINGS_CLP.md`.

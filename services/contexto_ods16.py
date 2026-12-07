@@ -71,7 +71,7 @@ def preparar_resposta(pergunta: str) -> tuple[dict, str]:
     """Retorna resposta documental mínima e contexto fechado para o Qwen."""
     try:
         fatos = json.loads(CONTEXTO.read_text(encoding="utf-8"))
-        exigidas = ("objetivo", "dados", "dashboard", "documentos", "inteligencia_artificial", "governanca", "limitacoes")
+        exigidas = ("objetivo", "dados", "dashboard", "documentos", "inteligencia_artificial", "governanca", "limitacoes", "uso_pratico")
         if not isinstance(fatos, dict) or any(not isinstance(fatos.get(k), str) or not fatos[k].strip() for k in exigidas):
             raise ContextoODSIndisponivel("O contexto documental do projeto está incompleto.")
         documentos = [d for d in listar_documentos() if d.url == URL_ODS16]
@@ -93,7 +93,9 @@ def preparar_resposta(pergunta: str) -> tuple[dict, str]:
         "com gráficos, comparações e explicações em linguagem simples. A meta 16.6 do ODS 16 trata de "
         f"{meta66[0].lower() + meta66[1:]}; a meta 16.10 trata de {meta610[0].lower() + meta610[1:]}. "
         "O projeto se relaciona com essas metas e com Governança (G) do ESG ao apoiar transparência e acesso "
-        "à informação, mas não mede o cumprimento das metas ou a eficiência dos governos."
+        "à informação, mas não mede o cumprimento das metas ou a eficiência dos governos. "
+        "Na prática, uma pessoa pode identificar uma diferença de despesas entre UFs, abrir a fonte do "
+        "Siconfi e formular um pedido de esclarecimento ao órgão responsável."
     )
     resposta = {
         "tipo": "ods16",

@@ -7,5 +7,6 @@
   "inteligencia_artificial": "Qwen3-4B-Instruct-2507 executado localmente para resumir documentos e explicar resultados calculados pelo Python. O modelo não é a fonte dos valores fiscais.",
   "governanca": "O projeto disponibiliza meios de acompanhar e compreender informações fiscais, favorecendo acesso público à informação e controle social; isso é um vínculo com o eixo Governança do ESG, não um indicador ESG calculado.",
   "limitacoes": "A aplicação não avalia eficiência dos governos, impacto ambiental ou social, nem mede o cumprimento do ODS 16. A soma das três funções não equivale ao orçamento total. Não existe indicador oficial por habitante. Os registros do Siconfi não foram auditados pela aplicação.",
-  "fonte_metodologica": "README.md"
+  "fonte_metodologica": "README.md",
+  "uso_pratico": "Uma cidadã ou um jornalista pode selecionar 2025 e Educação, comparar UFs, identificar uma diferença ou mudança nominal que mereça investigação, consultar a URL original do Siconfi exibida ao lado dos registros e usar essas informações para formular uma pergunta específica ou pedido de acesso à informação ao órgão responsável. O painel fornece um ponto de partida verificável; não conclui irregularidade, eficiência ou causalidade apenas pelos valores."
 }
